@@ -1,117 +1,94 @@
 <p align="center">
-  <img width="100%" src="./assets/header.svg" alt="Hi, I'm Dong Hyun. UI/UX design · Mobile apps · Interactive web · Developer tools" />
+  <img width="100%" src="./assets/header.svg" alt="Hi, I'm Dong Hyun. Full-stack web · UI/UX · AI orchestration &amp; verification" />
 </p>
 
-UI/UX와 LLM에 관심을 갖고 모바일 앱과 인터랙티브 웹, 개발 도구를 만드는 이동현입니다.
+서비스를 기획부터 배포·운영까지 끝까지 만드는 풀스택 개발자 이동현입니다.
+UI/UX 디자인에서 출발해 화면이 어떻게 쓰이는지를 먼저 생각하고, AI 코딩 도구로 만든 결과는 테스트와 CI로 검증한 뒤 내보냅니다.
 
-**About me**
-
-- 📱 **TREX** — 팀원들과 카메라로 운동 자세와 반복 횟수를 안내하는 Android/IOS 앱을 제작했습니다.
-- 🛠️ **k-superpower** — 개발자가 아닌 사람도 평소 말투 그대로 Codex에게 작은 프로그램을 맡길 수 있게 해 주는 에이전트 스킬을 개발했습니다.
-- 🎮 **[이어 · Wordrelay](https://wordrelay.onrender.com/)** — 친구와 함께 즐기는 실시간 끝말잇기 웹 게임을 만들었습니다.
-- ⏱️ **[Molip · 몰입](https://www.molip.app/)** — 할 일·프로젝트 관리와 집중 타이머, 활동 기록을 한곳에 모은 웹 앱을 만들었습니다.
-- 🖥️ **[CAwiki](https://leedonghyun00.github.io/CAwiki/)** — 컴퓨터 부품과 작동 과정을 3D로 살펴보는 웹을 만들고 있습니다.
-- 🗓️ **그날어때** — 함께 일정을 잡는 그룹 캘린더 앱을 개발 중입니다.
+- 🧭 **끝까지 만들고 운영합니다** — 운영 중인 웹 서비스(Molip, 이어)와 App Store·Google Play에 출시한 앱(TREX)
+- 🧱 **프론트엔드에서 DB·인프라까지** — React·TypeScript, PostgreSQL, Rust·FastAPI 서버, Docker·CI
+- 🤖 **AI 조율과 검증** — 직군별 AI 에이전트를 GitHub 이벤트로 묶고, CI·리뷰·승인 게이트로 AI가 쓴 코드가 검증 없이 머지되지 않게 설계했습니다
+- 🎨 **UI/UX가 강점** — Figma로 구조도와 목업을 먼저 설계하고, 접근성(`prefers-reduced-motion`, IME 입력 처리)까지 챙깁니다
 
 <br />
 
-<code><img height="24" alt="Kotlin" title="Kotlin" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/kotlin/kotlin-original.svg" /></code>
-&nbsp;
-<code><img height="24" alt="Swift" title="Swift" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/swift/swift-original.svg" /></code>
-&nbsp;
-<code><img height="24" alt="Java" title="Java" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" /></code>
-&nbsp;
-<code><img height="24" alt="JavaScript" title="JavaScript" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" /></code>
-&nbsp;
-<code><img height="24" alt="TypeScript" title="TypeScript" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" /></code>
-&nbsp;
-<code><img height="24" alt="Python" title="Python" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" /></code>
-&nbsp;
-<code><img height="24" alt="Rust" title="Rust" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/rust/rust-original.svg" /></code>
-&nbsp;
-<code><img height="24" alt="Elixir" title="Elixir" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/elixir/elixir-original.svg" /></code>
-&nbsp;
-<code><img height="24" alt="HTML5" title="HTML5" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" /></code>
-&nbsp;
-<code><img height="24" alt="CSS3" title="CSS3" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" /></code>
-&nbsp;
-<code><img height="24" alt="Android" title="Android" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/android/android-original.svg" /></code>
-&nbsp;
-<code><img height="24" alt="Spring" title="Spring" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/spring/spring-original.svg" /></code>
-
-<br />
-<br />
-
-#### Selected Projects
+#### Featured Projects
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### [CAwiki](https://github.com/LeeDongHyun00/CAwiki)
+### [Molip · 몰입](https://www.molip.app/)
 
-AI가 소프트웨어의 역할을 대신할수록 하드웨어를 이해하는 일이 더 중요해질 것이라 생각했습니다. 컴퓨터 부품과 작동 원리를 누구나 쉽게 살펴볼 수 있도록 만든 웹입니다.
+목표를 적으면 단계와 할 일로 나눈 로드맵을 만들고, 할 일·집중 타이머·기록을 한곳에서 관리하는 웹 서비스입니다. **1인 개발, 운영 중.**
 
-<sub>JavaScript · Three.js · WebGL</sub>
+- 테이블 19개 모두 RLS, PR마다 DB 업그레이드 리허설·pgTAP·E2E 품질 게이트
+- ChatGPT GPT Action·MCP 연동용 OAuth 브로커 직접 구현
+- LLM 계획 생성 평가 208/210 통과(보류 세트 24/24)
 
-[**Live demo ↗**](https://leedonghyun00.github.io/CAwiki/) · [Code](https://github.com/LeeDongHyun00/CAwiki)
+<sub>React 19 · TypeScript · Supabase(PostgreSQL·RLS·Edge Functions·Realtime) · pgTAP · Vercel · Claude API · 4개 언어</sub>
 
-</td>
-<td width="50%" valign="top">
-
-### [TREX](https://github.com/LeeDongHyun00/TREX)
-
-운동 자세 교정과 식단 관리를 한곳에서 제공하는 앱을 찾기 어려웠습니다. 두 기능을 함께 사용할 수 있도록 팀과 함께 만든 피트니스 모바일 앱입니다.
-
-<sub>Kotlin · Jetpack Compose · Spring Boot</sub>
-
-[**IOS ↗**](https://apps.apple.com/kr/app/trex/id6828356293) · [**Android ↗**](심사 진행 중)
+[**Visit site ↗**](https://www.molip.app/) · [Code](https://github.com/LeeDongHyun00/Molip)
 
 </td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### [k-superpower](https://github.com/LeeDongHyun00/k-superpower)
-
-Codex를 사용하며 겪은 작업 검증과 세션 인계의 불편함을 줄이고자 시작했습니다. Superpowers 스킬을 바탕으로 작업 흐름을 개선한 스킬·플러그인입니다.
-
-<sub>Python · Codex CLI</sub>
-
-[**Demo & docs ↗**](https://github.com/LeeDongHyun00/LocalHarnessMaker/blob/main/docs/demo.md) · [Code](https://github.com/LeeDongHyun00/LocalHarnessMaker)
-
-</td>
-<td width="50%" valign="top">
-
-### [그날어때](https://github.com/LeeDongHyun00/geunal-eottae)
-
-친구들과 약속 시간을 맞추는 번거로움을 줄이고, 일정과 대화의 사생활도 지키고 싶었습니다. 종단간 암호화를 적용해 만드는 공유 캘린더·채팅 앱입니다.
-
-<sub>Rust · Kotlin · Spring Boot · Elixir</sub>
-
-[**Project docs ↗**](https://github.com/LeeDongHyun00/geunal-eottae/blob/main/docs/kickoff.md) · [Code](https://github.com/LeeDongHyun00/geunal-eottae)
-
-</td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### [이어 · Wordrelay](https://wordrelay.onrender.com/)
 
-잠깐 즐길 게임에도 회원가입과 개인정보 입력을 요구하는 점이 불편했습니다. 가입 절차나 불필요한 개인정보 제공 없이 친구들과 가볍게 즐길 수 있도록 만든 끝말잇기 게임입니다.
+가입 없이 6자리 코드로 입장하는 실시간 끝말잇기 게임입니다. 판정은 서버가 하고, 약 80만 표제어 사전을 씁니다. **1인 개발, 배포 중.**
 
-<sub>Rust · Axum · TypeScript · WebSocket</sub>
+- 방마다 Tokio 액터를 두어 이벤트를 순서대로 처리하고, 마감 시간은 서버의 단조 시계로 판정
+- 로그인 없이 새로고침·재접속해도 같은 자리로 복귀
+- 단위 테스트 24개·WebSocket 프로토콜 테스트 7개·Playwright E2E 6개를 CI에서 검증
+
+<sub>Rust · Axum · Tokio · WebSocket · TypeScript · Vite · Playwright · Docker · GitHub Actions</sub>
 
 [**Play now ↗**](https://wordrelay.onrender.com/) · [Code](https://github.com/LeeDongHyun00/wordrelay)
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
-### [Molip · 몰입](https://www.molip.app/)
+### [그날어때](https://github.com/LeeDongHyun00/geunal-eottae)
 
-목표가 있어도 시작하지 못하는 건, 처음 하는 일이라 방법을 모르기 때문이라고 생각했습니다. 목표를 입력하면 실행할 로드맵을 제시하고 진행 과정을 관리할 수 있도록 만든 웹 앱입니다.
+종단간 암호화 그룹 캘린더 앱입니다. **직군별 AI 에이전트 8개가 GitHub 이벤트로 맞물려 일하는 구조를 설계하고, 최종 검증을 맡았습니다.**
 
-[**Visit site ↗**](https://www.molip.app/)
+- 디자인 결정이 iOS에 53분, Android에 2시간 25분 만에 반영
+- 서버·코어 변경은 실제 스택 종단 테스트, 모든 PR은 CI·리뷰 게이트 통과 후 머지(3.5주, PR 199개)
+- 네이버 클라우드에 알파 서버 배포, 카카오·Apple 로그인과 위젯을 iPhone 실기기에서 검증
+
+<sub>AI 오케스트레이션(Claude Code · Codex) · Spring Boot(Kotlin) · PostgreSQL · Elixir/Phoenix · Rust(MLS) · Naver Cloud · GitHub Actions</sub>
+
+[**Project docs ↗**](https://github.com/LeeDongHyun00/geunal-eottae/blob/main/docs/kickoff.md) · [Code](https://github.com/LeeDongHyun00/geunal-eottae)
+
+</td>
+<td width="50%" valign="top">
+
+### [lawlawlaw](https://github.com/LeeDongHyun00/lawlawlaw)
+
+형사법 질문에 법령·판례 근거를 찾아 출처와 함께 답하는 RAG 챗봇입니다. 근거가 부족하면 답하지 않고 이유를 알려 줍니다. **1인 학습 프로젝트.**
+
+- AI 서버(RunPod)의 LLM을 FastAPI·Next.js 서버와 연결하고, LoRA 학습까지 실습
+- 생성 전후 이중 검증(EvidenceGate)으로 다른 쟁점에 대한 오답 차단
+- 평가셋 138문항과 릴리스 게이트, 백엔드 테스트 363개
+
+<sub>Python · FastAPI · BM25 · Qwen3.5 · LoRA · Next.js · Prisma · PostgreSQL</sub>
+
+[Code](https://github.com/LeeDongHyun00/lawlawlaw)
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+### [TREX](https://apps.apple.com/kr/app/trex/id6828356293) · 팀 프로젝트
+
+카메라로 운동 자세를 판정하고 횟수를 세는 AI 피트니스 앱입니다. **App Store·Google Play 출시.** Figma UI/UX 설계와 온디바이스 자세 분석 엔진(Kotlin)을 맡았고, 같은 엔진을 Kotlin Multiplatform으로 컴파일해 iOS에서도 돌렸습니다. AIHub 데이터로 후보 규칙 141개를 검증해 59개만 출시했습니다. 서버는 팀원이 만들었습니다.
+
+<sub>Figma · Kotlin · Jetpack Compose · MediaPipe · Kotlin Multiplatform · Compose Multiplatform</sub>
+
+[**App Store ↗**](https://apps.apple.com/kr/app/trex/id6828356293) · [**Google Play ↗**](https://play.google.com/store/apps/details?id=com.Triceratops.Trex)
 
 </td>
 </tr>
@@ -119,12 +96,29 @@ Codex를 사용하며 겪은 작업 검증과 세션 인계의 불편함을 줄�
 
 <br />
 
-#### Behind the code
+#### Also built
 
-- [CAwiki — 첫 로딩과 렌더링을 개선한 과정](https://github.com/LeeDongHyun00/CAwiki/blob/main/docs/rendering-audit.md)
-- [TREX — Android 체험판 배포 기록](https://github.com/LeeDongHyun00/TREX/blob/main/docs/ANDROID_PREVIEW_RELEASE_1_3_0_7.md)
-- [LocalHarnessMaker — 작업 검증과 세션 인계 구조](https://github.com/LeeDongHyun00/LocalHarnessMaker/blob/main/docs/architecture.md)
+- 🖥️ **[CAwiki](https://leedonghyun00.github.io/CAwiki/)** — 컴퓨터 부품과 작동 과정을 3D로 살펴보는 웹. [렌더링 개선 기록](https://github.com/LeeDongHyun00/CAwiki/blob/main/docs/rendering-audit.md) <sub>JavaScript · Three.js</sub>
+- 🛠️ **[k-superpower](https://github.com/LeeDongHyun00/k-superpower)** — 작업 검증과 세션 인계를 개선한 Codex 스킬·플러그인 <sub>Python</sub>
 
 <br />
 
-<sub>공개 프로젝트의 구현과 실행 방법은 각 저장소의 README에서, 웹 서비스는 위 링크에서 확인할 수 있습니다.</sub>
+#### Tech
+
+<sub>
+<b>Frontend</b> React · TypeScript · Next.js · Vite · HTML/CSS<br/>
+<b>Backend</b> Spring Boot(Kotlin) · Rust(Axum) · FastAPI · Supabase Edge Functions<br/>
+<b>Data</b> PostgreSQL · Flyway · Prisma · Redis/Valkey<br/>
+<b>Infra</b> Docker · GitHub Actions · Caddy · Naver Cloud · Vercel · Render<br/>
+<b>Mobile</b> Android(Jetpack Compose) · SwiftUI · Kotlin Multiplatform
+</sub>
+
+<br />
+<br />
+
+#### Behind the code
+
+- [그날어때 — AI 에이전트 8개를 조율하는 머지 게이트 설계](https://github.com/LeeDongHyun00/geunal-eottae/blob/main/CLAUDE.md)
+- [Molip — LLM 계획 생성의 비용·개인정보 제한 설계](https://github.com/LeeDongHyun00/Molip/blob/main/docs/PLAN_GENERATION.md)
+- [이어 — 응답 없는 참가자를 6초 안에 내보내도록 고친 커밋](https://github.com/LeeDongHyun00/wordrelay/commit/1c5377a9050ec16dd145619c30cd64827db6a1bc)
+- [CAwiki — 첫 로딩과 렌더링을 개선한 과정](https://github.com/LeeDongHyun00/CAwiki/blob/main/docs/rendering-audit.md)
