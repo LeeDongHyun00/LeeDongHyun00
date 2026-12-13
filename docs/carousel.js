@@ -10,7 +10,7 @@ window.initCarousel = function initCarousel({ projects, cards, filters, tags, su
   viewport.append(cards);
 
   const speed = 42; // CSS pixels per second
-  let mode, sliding = false, hovered = false, onScreen = true;
+  let mode, sliding = false, hovered = false;
   let pitch = 0, visible = 0, offset = 0, frame = 0, last = null;
   let dragging = null, keyboard = false;
 
@@ -40,8 +40,12 @@ window.initCarousel = function initCarousel({ projects, cards, filters, tags, su
     frame = requestAnimationFrame(tick);
   }
   function sync() {
-    if (sliding && pitch && onScreen && !hovered && !keyboard &&
-        !dragging && !document.hidden && !dialog?.open) {
+    // During a resize or filter change several intersections can be queued
+    // together. Use the current bounds whenever the track can resume.
+    const ready = sliding && pitch && !hovered && !keyboard &&
+        !dragging && !document.hidden && !dialog?.open;
+    const bounds = ready && viewport.getBoundingClientRect();
+    if (ready && bounds.bottom >= 0 && bounds.top <= innerHeight) {
       if (!frame) frame = requestAnimationFrame(tick);
     } else {
       cancelAnimationFrame(frame);
@@ -65,6 +69,7 @@ window.initCarousel = function initCarousel({ projects, cards, filters, tags, su
     sync();
   }
   function measure() {
+    if (hovered && !viewport.matches(':hover')) hovered = false;
     if (!sliding) { sync(); return; }
     const [a, b] = cards.children;
     const width = b.getBoundingClientRect().left - a.getBoundingClientRect().left;
@@ -109,10 +114,11 @@ window.initCarousel = function initCarousel({ projects, cards, filters, tags, su
   cards.addEventListener('focusout', () => queueMicrotask(focusChanged));
   document.addEventListener('visibilitychange', sync);
   if (dialog) new MutationObserver(sync).observe(dialog, {attributes:true, attributeFilter:['open']});
-  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
-    onScreen = entry.isIntersecting;
-    sync();
-  }).observe(viewport);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(sync).observe(viewport);
+  } else {
+    window.addEventListener('scroll', sync, {passive:true});
+  }
 
   // Horizontal motion follows the finger directly. Vertical scrolling and
   // pinch zoom stay with the browser, and taps still open the project links.
