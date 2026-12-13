@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 300">
+  <defs>
+    <path id="spark" d="M-3-11H3V-3H11V3H3V11H-3V3H-11V-3H-3Z" fill="#fff"/>
+  </defs>
+  <g fill="#7551a2" opacity=".42">
+    <path d="M76 251H98V248H212V251H232V256H252V261H261V268H248V273H223V276H189V279H118V276H90V273H65V269H51V260H59V256H76Z"/>
+    <path d="M218 255H235V249H283V247H381V250H400V255H412V261H400V266H368V271H324V275H275V278H240V274H227Z"/>
+  </g>
+  <g fill="#49307d" opacity=".23">
+    <path d="M78 260H113V258H211V260H234V264H218V267H95V265H78Z"/>
+    <path d="M247 265H264V262H300V259H346V264H312V268H276V271H247Z"/>
+  </g>
+  <use href="#spark" x="43" y="100"/>
+  <use href="#spark" x="52" y="216"/>
+  <use href="#spark" x="418" y="167"/>
+  <use href="#spark" x="368" y="36"/>
+  <path d="M24 149L38 141L52 149V167L38 175L24 167Z" fill="#ffda14" stroke="#10143b" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M38 158L50 151V166L38 173Z" fill="#ffa000"/>
+  <path d="M26 150L38 143L50 150L38 157Z" fill="#fffcde"/>
+</svg>

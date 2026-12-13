@@ -4,25 +4,13 @@
 h1{font-size:clamp(4.25rem,6.5vw,6rem)}
 .btn{min-height:52px;letter-spacing:-.015em}
 .primary{box-shadow:0 5px 14px -6px #1557ff75}
-#room-toggle svg{width:20px;height:20px}
-#room-toggle[aria-pressed=true]{border-color:#a0b9ff;background:#f4f8ff;color:#164fe6}
 .workroom{position:relative;width:100%;aspect-ratio:1.5;isolation:isolate}
-.workroom [hidden]{display:none!important}
-.pixel-scene,.pixel-scene img,.animation,.volume-scene,.volume-scene canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.pixel-scene,.pixel-scene img,.animation{display:block;position:absolute;inset:0;width:100%;height:100%}
 .pixel-scene img{user-select:none;-webkit-user-drag:none}
-.volume-scene canvas{touch-action:pan-y;cursor:grab}
-.volume-scene canvas:active{cursor:grabbing}
 .pixel-scene .pet{position:absolute;top:28%;left:76%;width:13%;height:24%;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.scene-controls{position:absolute;right:1%;bottom:1px;display:flex;gap:8px;align-items:center}
-.scene-controls button{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fffffff0;color:#455578;border:1px solid #dce3ed;box-shadow:0 2px 5px #2033630a}
-.scene-controls button:hover{color:#1557ff;background:#eff5ff}
-.scene-controls svg{width:17px;height:17px}
-#room-message{font-size:.86rem;font-weight:520;color:#53617b;background:#fffdfdca;border-radius:7px}
-#room-message:not(:empty){padding:4px 8px}
 .animation .open-eyes{animation:eyes 5s steps(1) infinite}
 .animation .star{transform-origin:center;transform-box:fill-box;animation:spark 2.4s steps(3) infinite}
 .animation .star:nth-child(2){animation-delay:-.8s}
-.animation .airplane{animation:fly 12s linear infinite}
 .animation .steam path{animation:steam 2.8s steps(7) infinite}
 .animation .steam path+path{animation-delay:-1.3s}
 .animation .heart{opacity:0;transform-box:fill-box;transform-origin:center}
@@ -31,7 +19,6 @@ h1{font-size:clamp(4.25rem,6.5vw,6rem)}
 .petting .open-eyes{opacity:0!important;animation:none}
 .workroom.stopped .animation *{animation-play-state:paused}
 .workroom.stopped .petting .heart{animation-play-state:running!important}
-@keyframes fly{0%,18%{transform:translate(286px,195px)}54%,100%{transform:translate(1000px,60px)}}
 @keyframes eyes{0%,18%,22%,70%{opacity:0}19%,52%,57%{opacity:1}55%{opacity:0}}
 @keyframes spark{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.25)}}
 @keyframes steam{0%{opacity:0;transform:translateY(0)}35%{opacity:.7}100%{opacity:0;transform:translate(7px,-67px)}}
@@ -39,7 +26,6 @@ h1{font-size:clamp(4.25rem,6.5vw,6rem)}
 @media(prefers-reduced-motion:no-preference){
   .cursor{animation:blink 1.4s steps(2,end) 3}
   @keyframes blink {50%{opacity:.24}}
-  .volume-scene:not([hidden]),.pixel-scene:not([hidden]){animation:enter-desk .35s ease-out}
 }
 @media(prefers-reduced-motion:reduce){.animation .heart{animation:none!important}.petting .heart{opacity:1}}
 /* Three illustrated frames per project. Preserve the small gutters at the seams. */
@@ -48,9 +34,42 @@ h1{font-size:clamp(4.25rem,6.5vw,6rem)}
 .cover:is(.trex,.kwater){--row:33.32%}
 .cover:is(.wordrelay,.darktide){--row:66.63%}
 .cover:is(.cawiki,.ksuperpower){--row:99.92%}
+/* The checklist is stationary. Only the left half of this sprite rings. */
+.card:has(.molip):hover{transform:none}
+.cover.molip{
+  position:relative;
+  overflow:hidden;
+  background:url('molip-stage.svg') center/100% 100% no-repeat,
+             radial-gradient(ellipse at 50% 45%,#fff5c2,#ffe999);
+}
+.cover.molip::before,.alarm{
+  position:absolute;
+  aspect-ratio:1;
+  background:url('molip-clock.png') no-repeat 0 0 / 200% 100%;
+}
+.cover.molip::before{content:"";width:51%;right:1%;top:16%;background-position:right top}
+.alarm{width:57.5%;top:5.7%;left:5.1%;transform-origin:52% 64%}
+.alarm::before,.alarm::after{
+  content:"";position:absolute;opacity:0;width:15%;height:16%;top:9%;
+  background:url('molip-ring.svg') center/contain no-repeat;
+}
+.alarm::before{left:-1.5%}
+.alarm::after{right:-4.5%;transform:scaleX(-1)}
+@keyframes ring{
+  0%,50%,100%{transform:none}
+  25%{transform:translate(-1.4%,-2.7%) rotate(-7deg)}
+  75%{transform:translate(1.4%,-2.7%) rotate(7deg)}
+}
+@keyframes chime-left{0%,50%,100%{opacity:0}25%{opacity:1}}
+@keyframes chime-right{0%,100%{opacity:0}75%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  .card:is(:hover,:focus-within) .alarm{animation:ring .48s steps(1,end) infinite}
+  .card:is(:hover,:focus-within) .alarm::before{animation:chime-left .48s steps(1,end) infinite}
+  .card:is(:hover,:focus-within) .alarm::after{animation:chime-right .48s steps(1,end) infinite}
+}
 @keyframes storyboard{0%,100%{background-position-x:.12%}25%,75%{background-position-x:50%}50%{background-position-x:99.88%}}
 @media(prefers-reduced-motion:no-preference){
-  .card:is(:hover,:focus-within) .cover{animation:storyboard 1s steps(1,end) infinite}
+  .card:is(:hover,:focus-within) .cover:not(.molip){animation:storyboard 1s steps(1,end) infinite}
 }
 .card p{color:#263347;font-weight:580}
 .outcome{display:block;margin-top:4px;color:#5a6578;font-size:.94rem;letter-spacing:-.032em}
@@ -74,15 +93,11 @@ h1{font-size:clamp(4.25rem,6.5vw,6rem)}
   .btn{min-height:47px}
   h1{font-size:3.75rem}
   .copy p{font-size:1.06rem;max-width:100%}
-  .scene-controls{bottom:-6px;right:0}
-  .scene-controls button{width:32px;height:32px}
-  #room-message{font-size:.81rem}
 }
 @media(max-width:560px){
   .project-window:not(.sliding) .grid{grid-template-columns:1fr}
   .hero .btn{font-size:.98rem;padding-inline:15px}
   .workroom{margin-bottom:9px}
-  .scene-controls{bottom:-13px}
 }
 @media(max-width:370px){
  .wrap{width:calc(100% - 32px)}

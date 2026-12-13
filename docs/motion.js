@@ -73,7 +73,7 @@
   let pending = 0;
   cards.addEventListener('pointermove', e => {
     if (reduced.matches || !finePointer.matches || e.pointerType === 'touch') return;
-    const cover = e.target.closest('.card')?.querySelector('.cover');
+    const cover = e.target.closest('.card')?.querySelector('.cover:not(.molip)');
     if (!cover) return;
     cancelAnimationFrame(pending);
     pending = requestAnimationFrame(() => {

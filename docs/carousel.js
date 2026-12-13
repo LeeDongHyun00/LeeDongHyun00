@@ -1,6 +1,4 @@
 'use strict';
-/* Keep the original card links in the DOM. Rotation only moves one link
-   between the ends, so there are no cloned links or duplicate tab stops. */
 window.initCarousel = function initCarousel({ projects, cards, filters, tags, summaries, results }) {
   const teams = new Set(['trex', 'piggyfactory', 'kwater']);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -10,176 +8,141 @@ window.initCarousel = function initCarousel({ projects, cards, filters, tags, su
   viewport.className = 'project-window';
   cards.before(viewport);
   viewport.append(cards);
-  const controls = document.createElement('div');
-  controls.className = 'project-controls';
-  controls.setAttribute('role', 'group');
-  controls.setAttribute('aria-label', '프로젝트 슬라이드 조작');
-  controls.innerHTML = `
-    <div class="project-meter" aria-hidden="true"><i></i></div>
-    <span class="project-counter" aria-hidden="true"></span>
-    <button type="button" class="previous" aria-label="이전 프로젝트" title="이전 프로젝트" aria-controls="cards">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>
-    </button>
-    <button type="button" class="autoplay" aria-controls="cards">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path/></svg>
-    </button>
-    <button type="button" class="next" aria-label="다음 프로젝트" title="다음 프로젝트" aria-controls="cards">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg>
-    </button>`;
-  viewport.after(controls);
-  const toggle = controls.querySelector('.autoplay');
-  const position = controls.querySelector('.project-counter');
-  const meter = controls.querySelector('.project-meter i');
-  const slideCount = () => Number(getComputedStyle(cards).getPropertyValue('--per-view')) || 1;
-  const interval = 4300;
-  let items = [], mode, active = false, paused = reduce.matches;
-  let timer, animation, drag, onScreen = true, hovered = false;
 
-  function schedule() {
-    clearTimeout(timer);
-    if (!active || paused || hovered || !onScreen || drag || animation ||
-        document.hidden || dialog?.open || cards.querySelector(':focus-visible')) return;
-    timer = setTimeout(() => move(1), interval);
+  const speed = 42; // CSS pixels per second
+  let mode, sliding = false, hovered = false, onScreen = true;
+  let pitch = 0, visible = 0, offset = 0, frame = 0, last = null;
+  let dragging = null, keyboard = false;
+
+  function paint() {
+    cards.style.transform = sliding ? 'translate3d(' + (-offset) + 'px,0,0)' : '';
   }
 
-  function syncToggle() {
-    toggle.title = paused ? '자동 재생 시작' : '자동 재생 일시정지';
-    toggle.setAttribute('aria-label', toggle.title);
-    toggle.querySelector('path').setAttribute('d',
-      paused ? 'M5 3 16 10 5 17Z' : 'M5 4h3.5v12H5zM11.5 4H15v12h-3.5z');
-    schedule();
-  }
-
-  function update(announce = false) {
-    const shown = slideCount();
-    const index = Number(cards.firstElementChild?.dataset.position || 0);
-    [...cards.children].forEach((card, i) => {
-      card.inert = active && i >= shown;
-    });
-    const pad = value => String(value).padStart(2, '0');
-    position.textContent = pad(index + 1) + ' / ' + pad(items.length);
-    meter.style.width = 100 / items.length + '%';
-    meter.style.transform = 'translateX(' + index * 100 + '%)';
-    if (announce) count.textContent = items[index].name + ', ' + (index + 1) + ' / ' + items.length;
-    schedule();
-  }
-
-  // Measure actual grid pitch, including the fractional gap on wide screens.
-  function distance() {
-    return cards.children[1].getBoundingClientRect().left - cards.children[0].getBoundingClientRect().left;
-  }
-  const shift = x => 'translate3d(' + x + 'px,0,0)';
-  function settle() {
-    if (animation) animation.finish();
-  }
-  function animate(start, end, append, announce) {
-    cards.style.transform = '';
-    function completeStep() {
-      if (append) cards.append(cards.firstElementChild);
-      animation = null;
-      update(announce);
+  // Rotate just the card that has completely exited. The spacing and
+  // fractional remainder are retained, including the 5-card / 4-slot case.
+  function advance(delta) {
+    if (!pitch) return;
+    offset += delta;
+    while (offset >= pitch) {
+      cards.append(cards.firstElementChild);
+      offset -= pitch;
     }
-    if (reduce.matches || !cards.animate || Math.abs(start - end) < 1) {
-      completeStep();
-      return;
+    while (offset < 0) {
+      cards.prepend(cards.lastElementChild);
+      offset += pitch;
     }
-    const current = cards.animate([{ transform: shift(start) }, { transform: shift(end) }],
-      {duration: 480, easing: 'cubic-bezier(.22,.75,.2,1)'});
-    // Completing synchronously on repeated input prevents stale finalizers
-    // from rotating cards belonging to a newly selected filter.
-    animation = { finish() {
-      current.onfinish = null;
-      current.cancel();
-      completeStep();
-    }};
-    current.onfinish = animation.finish;
-  }
-  function move(direction, announce = false) {
-    if (!active || drag || dialog?.open) return;
-    settle();
-    clearTimeout(timer);
-    const pitch = distance();
-    if (direction < 0) cards.prepend(cards.lastElementChild);
-    animate(direction > 0 ? 0 : -pitch, direction > 0 ? -pitch : 0, direction > 0, announce);
+    paint();
   }
 
+  function tick(now) {
+    if (last !== null) advance(speed * Math.min(now - last, 65) / 1000);
+    last = now;
+    frame = requestAnimationFrame(tick);
+  }
+  function sync() {
+    if (sliding && pitch && onScreen && !hovered && !keyboard &&
+        !dragging && !document.hidden && !dialog?.open) {
+      if (!frame) frame = requestAnimationFrame(tick);
+    } else {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      last = null;
+    }
+  }
+
+  // Expose every link to keyboard users. Pan just enough to reveal the
+  // focused card without reordering the DOM during Tab / Shift+Tab traversal.
+  function focusChanged() {
+    const focused = cards.querySelector('a:focus-visible')?.closest('.card');
+    keyboard = !!focused;
+    if (focused && sliding && pitch) {
+      const index = [...cards.children].indexOf(focused);
+      const maxOffset = (cards.children.length - visible) * pitch;
+      const keepVisible = Math.max((index - visible + 1) * pitch, Math.min(index * pitch, offset));
+      offset = Math.min(maxOffset, keepVisible);
+      paint();
+    } else if (sliding && pitch && offset >= pitch) advance(0);
+    sync();
+  }
+  function measure() {
+    if (!sliding) { sync(); return; }
+    const [a, b] = cards.children;
+    const width = b.getBoundingClientRect().left - a.getBoundingClientRect().left;
+    if (width > 0) {
+      offset = pitch ? (offset / pitch) * width : 0;
+      pitch = width;
+      visible = Number(getComputedStyle(viewport).getPropertyValue('--per-view'));
+      paint();
+    }
+    focusChanged();
+  }
   function render(nextMode) {
-    settle();
-    drag = null;
-    cards.style.transform = '';
     mode = nextMode;
-    items = projects.filter(p => mode === 'all' || teams.has(p.id) === (mode === 'team'));
-    active = items.length > 4;
-    controls.hidden = !active;
-    viewport.classList.toggle('sliding', active);
+    dragging = null;
+    offset = pitch = 0;
+    const items = projects.filter(p => mode === 'all' || teams.has(p.id) === (mode === 'team'));
+    sliding = items.length > 4 && !reduce.matches;
+    viewport.classList.toggle('sliding', sliding);
+    viewport.classList.toggle('all-visible', !sliding && items.length > 4);
     filters.forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
     cards.innerHTML = items.map((p, i) => `
       <div class="card" data-position="${i}"><a href="#${p.id}" class="case-link" aria-haspopup="dialog">
-        <span class="cover ${p.id}" aria-hidden="true"></span>
+        <span class="cover ${p.id}" aria-hidden="true">${p.id === 'molip' ? '<span class="alarm"></span>' : ''}</span>
         <h3>${p.name}<small>${teams.has(p.id) ? '4인 팀' : '개인'}</small></h3>
         <p>${p.subtitle}</p><span class="outcome">${results[p.id] || ''}</span>${tags(summaries[p.id] || p.tech.slice(0, 3))}
       </a>
       ${p.id === 'piggyfactory' ? `<a href="${p.links[0].url}" target="_blank" rel="noopener" class="live-factory" aria-label="PiggyFactory 사이트 열기">사이트 열기</a>` : ''}
       </div>`).join('');
     count.textContent = '프로젝트 ' + items.length + '개';
-    update();
+    paint();
+    measure();
   }
+
   filters.forEach(b => b.addEventListener('click', () => {
     if (mode !== b.dataset.mode) render(b.dataset.mode);
   }));
-  controls.querySelector('.previous').addEventListener('click', () => move(-1, true));
-  controls.querySelector('.next').addEventListener('click', () => move(1, true));
-  toggle.addEventListener('click', () => { paused = !paused; syncToggle(); });
-  reduce.addEventListener('change', e => { paused = e.matches; settle(); syncToggle(); });
-  cards.addEventListener('pointerenter', e => {
-    if (e.pointerType === 'mouse') { hovered = true; schedule(); }
+  viewport.addEventListener('pointerenter', e => {
+    if (e.pointerType === 'mouse') { hovered = true; sync(); }
   });
-  cards.addEventListener('pointerleave', () => { hovered = false; schedule(); });
-  cards.addEventListener('focusin', schedule);
-  cards.addEventListener('focusout', () => queueMicrotask(schedule));
-  document.addEventListener('visibilitychange', schedule);
-  if (dialog) new MutationObserver(schedule).observe(dialog, {attributes:true, attributeFilter:['open']});
+  viewport.addEventListener('pointerleave', () => { hovered = false; sync(); });
+  cards.addEventListener('focusin', focusChanged);
+  cards.addEventListener('focusout', () => queueMicrotask(focusChanged));
+  document.addEventListener('visibilitychange', sync);
+  if (dialog) new MutationObserver(sync).observe(dialog, {attributes:true, attributeFilter:['open']});
   if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting;
-    schedule();
+    sync();
   }).observe(viewport);
 
-  // The browser owns normal vertical page scrolling. On a horizontal swipe
-  // follow the finger, including a drag back to the previous project.
+  // Horizontal motion follows the finger directly. Vertical scrolling and
+  // pinch zoom stay with the browser, and taps still open the project links.
+  function release() {
+    dragging = null;
+    sync();
+  }
   viewport.addEventListener('touchstart', e => {
-    if (!active || e.touches.length !== 1) return;
-    settle();
-    const touch = e.touches[0];
-    drag = {x:touch.clientX, y:touch.clientY, pitch:distance(), dx:0, prepended:false};
-    clearTimeout(timer);
+    if (!sliding || e.touches.length !== 1) { release(); return; }
+    const t = e.touches[0];
+    dragging = {x:t.clientX, y:t.clientY, moved:false};
+    sync();
   }, {passive:true});
   viewport.addEventListener('touchmove', e => {
-    if (!drag || !e.cancelable || e.touches.length !== 1) return;
-    const touch = e.touches[0], dx = touch.clientX - drag.x;
-    if (!drag.dx) {
-      if (Math.abs(dx) < 7) return;
-      if (Math.abs(dx) < Math.abs(touch.clientY - drag.y)) {
-        drag = null; schedule(); return;
-      }
+    if (!dragging || !e.cancelable || e.touches.length !== 1) return;
+    const touch = e.touches[0], dx = touch.clientX - dragging.x;
+    if (!dragging.moved) {
+      const dy = touch.clientY - dragging.y;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 7) return;
+      if (Math.abs(dy) >= Math.abs(dx)) { release(); return; }
     }
     e.preventDefault();
-    if (dx > 0 && !drag.prepended) cards.prepend(cards.lastElementChild);
-    if (dx <= 0 && drag.prepended) cards.append(cards.firstElementChild);
-    drag.prepended = dx > 0;
-    drag.dx = Math.max(-drag.pitch, Math.min(dx, drag.pitch));
-    cards.style.transform = shift(drag.dx - (drag.prepended ? drag.pitch : 0));
+    dragging.moved = true;
+    dragging.x = touch.clientX;
+    advance(-dx);
   }, {passive:false});
-  function release(cancel) {
-    if (!drag) return;
-    const {dx, prepended, pitch} = drag;
-    drag = null;
-    const commit = !cancel && Math.abs(dx) > Math.min(52, pitch * .18);
-    const append = prepended !== commit;
-    animate(dx - (prepended ? pitch : 0), append ? -pitch : 0, append, commit);
-  }
-  viewport.addEventListener('touchend', () => release(false));
-  viewport.addEventListener('touchcancel', () => release(true));
-  window.addEventListener('resize', () => { release(true); settle(); update(); });
+  viewport.addEventListener('touchend', release);
+  viewport.addEventListener('touchcancel', release);
+  reduce.addEventListener('change', () => render(mode));
+  window.addEventListener('resize', measure);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(viewport);
   render('all');
-  syncToggle();
 };

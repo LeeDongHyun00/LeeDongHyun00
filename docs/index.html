@@ -7,23 +7,21 @@
 <title>이동현 · 풀스택 개발자</title>
 <link rel="icon" href="cat.svg">
 <link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="studio.css?v=4">
-<link rel="stylesheet" href="carousel.css">
-<link rel="stylesheet" href="skills.css">
-<link rel="stylesheet" href="motion.css?v=4">
-<script type="importmap">{"imports":{"three":"./three/three.module.min.js"}}</script>
-<script type="module" src="desk.js"></script>
+<link rel="stylesheet" href="studio.css?v=6">
+<link rel="stylesheet" href="carousel.css?v=6">
+<link rel="stylesheet" href="skills.css?v=6">
+<link rel="stylesheet" href="motion.css?v=6">
+<script type="module" src="desk.js?v=6"></script>
 <script src="cases.js?v=4" defer></script>
-<script src="carousel.js" defer></script>
+<script src="carousel.js?v=6" defer></script>
 <script src="main.js?v=4" defer></script>
-<script src="motion.js" defer></script>
+<script src="motion.js?v=6" defer></script>
 <script src="skills/matter.min.js" defer></script>
-<script src="skills.js?v=5" defer></script>
+<script src="skills.js?v=6" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
 <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.06-.73.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.75.82 1.2 1.85 1.2 3.12 0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
-<symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12L3 7m9 5 9-5M7.5 4.5l9 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
 <symbol id="folder" viewBox="0 0 32 28"><path fill="#0744bf" d="M0 2h13v2h3v2h14v3h2v16h-2v2H2v-2H0Z"/><path fill="#488bff" d="M2 4h10v2h2v2h14v15H2Z"/><path fill="white" d="M5 10h22v5H5z"/><path fill="#165aff" d="M2 14h14v-2h14v13H2z"/><path fill="#74b3ff" d="M2 14h14v2H2zm14-2h14v2H16z"/></symbol>
 <symbol id="brackets" viewBox="0 0 32 26"><path fill="currentColor" d="M8 4h4v4H8zm-4 4h4v4H4zm-4 4h4v4H0zm4 4h4v4H4zm4 4h4v4H8zM21 4h4v4h-4zm4 4h4v4h-4zm4 4h3v4h-3zm-4 4h4v4h-4zm-4 4h4v4h-4zM17 1h3v8h-3zm-2 8h3v8h-3zm-2 8h3v8h-3z"/></symbol>
 <symbol id="doc" viewBox="0 0 28 30"><path fill="#1459ff" d="M2 0h17v3h3v3h3v3h2v21H2z"/><path fill="#e0f1ff" d="M5 3h11v9h8v15H5z"/><path fill="#2265ff" d="M8 15h13v3H8zm0 6h10v3H8z"/></symbol>
@@ -47,21 +45,16 @@
       <p>웹과 모바일 앱을 만들고 운영합니다.<br>화면부터 서버까지, 사용자가 겪는 문제를 추적하고 해결합니다.</p>
       <div class="actions">
         <a class="btn primary" href="#projects">프로젝트 보기</a>
-        <button class="btn" id="room-toggle" aria-controls="desk-scene" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#cube"/></svg><span>3D 작업실</span></button>
       </div>
     </div>
     <div class="workroom" id="desk-scene">
       <div class="pixel-scene">
-        <img src="desk.png" alt="파란 후드티를 입은 개발자와 고양이가 있는 작업실" fetchpriority="high" width="1536" height="1024">
+        <img src="desk.png?v=6" alt="파란 후드티를 입은 개발자와 고양이가 있는 작업실" fetchpriority="high" width="1536" height="1024">
         <svg class="animation" viewBox="0 0 1536 1024" aria-hidden="true">
           <defs>
-            <clipPath id="sky-window"><path d="M440 60H855V204L440 246Z"/></clipPath>
             <path id="pixel-heart" d="M0 10h10V0h20v10h10V0h20v10h10v20H60v10H50v10H40v10H30V50H20V40H10V30H0Z"/>
             <path id="twinkle" d="M0 -31h7v17h8v7h17V7H15v7H7v17H-7V14h-8V7h-17V-7h17v-7h8v-17Z"/>
           </defs>
-          <g clip-path="url(#sky-window)">
-            <g class="airplane" fill="#fafbff"><path fill="#1f55d2" d="M0 18h35L12 0h21l33 13h26l11 8v7H59L27 48H10l20-20H0Z"/><path d="M0 16h43L22 2h12l28 12h26l9 6H53L26 41H19l19-21H0Z"/><path d="M-60 21h46v5h-46zm-38 0h28v5h-28z"/></g>
-          </g>
           <g transform="matrix(1 -.112 0 1 447 270)">
             <path d="M0 0H400V181H0Z" fill="#0c204d"/>
             <g class="editor" shape-rendering="crispEdges"></g>
@@ -72,12 +65,6 @@
           <g fill="#2981ff"><use class="star" href="#twinkle" x="253" y="174"/><use class="star" href="#twinkle" x="1180" y="166"/></g>
         </svg>
         <button class="pet" type="button" aria-label="고양이 쓰다듬기" title="고양이 쓰다듬기"></button>
-      </div>
-      <div class="volume-scene" hidden><canvas aria-label="드래그로 둘러보는 3D 작업실"></canvas></div>
-      <div class="scene-controls">
-        <span id="room-message" role="status"></span>
-        <button class="room-reset" hidden type="button" title="시점 초기화" aria-label="시점 초기화"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.5 7M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
-        <button class="room-pause" type="button" title="작업실 일시정지" aria-label="작업실 일시정지"><svg viewBox="0 0 20 20"><path fill="currentColor" d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5Z"/></svg></button>
       </div>
     </div>
   </section>

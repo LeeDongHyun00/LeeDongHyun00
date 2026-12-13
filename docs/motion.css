@@ -51,7 +51,7 @@
   .card .cover {
     transition: transform .32s cubic-bezier(.2,.75,.25,1), box-shadow .22s ease;
   }
-  .card:hover .cover {
+  .card:hover .cover:not(.molip) {
     transform: perspective(820px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
     box-shadow: 0 10px 23px -12px #21386952;
     transition-duration: .13s, .22s;

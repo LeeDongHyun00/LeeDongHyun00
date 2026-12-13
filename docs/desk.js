@@ -1,16 +1,9 @@
 const room = document.querySelector('.workroom');
 const drawing = room.querySelector('.pixel-scene');
-const scene = room.querySelector('.volume-scene');
-const canvas = scene.querySelector('canvas');
-const toggle = document.querySelector('#room-toggle');
 const pet = drawing.querySelector('.pet');
-const pause = room.querySelector('.room-pause');
-const reset = room.querySelector('.room-reset');
-const msg = room.querySelector('#room-message');
 const editor = room.querySelector('.editor');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let paused = reduced.matches, volume = false, model, visible = false, petTimer, tick;
-canvas.tabIndex=0;
+let visible = false, petTimer, tick;
 
 // Pixel-code strokes in the plane of the original illustrated screen.
 const palette = ['#f7faff','#139bff','#326af3','#61daff'];
@@ -46,22 +39,16 @@ function type(){
 }
 function sync(){
   clearInterval(tick);
-  const stop=paused||!visible||document.hidden||document.querySelector('dialog[open]')!==null;
+  const stop=reduced.matches||!visible||document.hidden||document.querySelector('dialog[open]')!==null;
   room.classList.toggle('stopped',stop);
-  if(!stop&&!volume)tick=setInterval(type,75);
-  model?.setPaused(stop||!volume);
-  pause.title = paused ? '작업실 재생' : '작업실 일시정지';
-  pause.setAttribute('aria-label',pause.title);
-  pause.querySelector('path').setAttribute('d',paused?'M6 3 17 10 6 17Z':'M5 4h3.5v12H5zm6.5 0H15v12h-3.5Z');
+  if (!stop) tick = setInterval(type,75);
 }
 type();
 sync();
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(room);
 new MutationObserver(sync).observe(document.querySelector('dialog'),{attributes:true,attributeFilter:['open']});
 document.addEventListener('visibilitychange',sync);
-reduced.addEventListener('change',()=>{paused=reduced.matches;sync()});
-pause.addEventListener('click',()=>{paused=!paused;sync()});
-reset.addEventListener('click',()=>model?.reset());
+reduced.addEventListener('change',sync);
 function pat(){
   clearTimeout(petTimer);
   drawing.classList.remove('petting');
@@ -71,26 +58,3 @@ function pat(){
 }
 pet.addEventListener('click',pat);
 pet.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pat()});
-toggle.addEventListener('click',async()=>{
-  toggle.disabled=true;
-  try {
-    if(!model){
-      msg.textContent='작업실을 불러오는 중';
-      const {mountRoom}=await import('./room.js');
-      scene.hidden=false;
-      model=mountRoom(canvas);
-    }
-    volume=!volume;
-    drawing.hidden=volume;
-    reset.hidden=scene.hidden=!volume;
-    toggle.setAttribute('aria-pressed',String(volume));
-    toggle.querySelector('span').textContent=volume?'일러스트 보기':'3D 작업실';
-    msg.textContent=volume?'드래그로 회전':'';
-    sync();
-  }catch(error){
-    scene.hidden=true;
-    drawing.hidden=false;
-    msg.textContent='3D 보기는 WebGL 지원이 필요합니다.';
-    console.warn('WebGL scene unavailable',error);
-  }finally{toggle.disabled=false}
-});

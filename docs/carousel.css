@@ -18,62 +18,13 @@
   grid-auto-flow: column;
   grid-auto-columns: calc((100% + var(--slide-gap)) / var(--per-view) - var(--slide-gap));
   column-gap: var(--slide-gap);
+  will-change: transform;
 }
+/* Do not replay the scroll entrance effect when a card wraps around. */
 .sliding #cards .card.entered { animation: none; }
-.project-controls:not([hidden]) {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 30px;
-}
-.project-meter {
-  flex: 1;
-  height: 3px;
-  border-radius: 5px;
-  background: var(--line);
-  overflow: hidden;
-}
-.project-meter i {
-  display: block;
-  height: 100%;
-  background: var(--blue);
-  border-radius: inherit;
-  transition: transform .35s cubic-bezier(.2,.8,.3,1);
-}
-.project-counter {
-  margin-inline: 10px 14px;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  font-size: .93rem;
-  color: var(--muted);
-}
-.project-controls button {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  color: var(--ink);
-  border: 1px solid #dce2ed;
-  border-radius: 50%;
-  transition: background-color .16s, border-color .16s, color .16s;
-}
-.project-controls button:hover,
-.project-controls button:focus-visible {
-  background-color: #eff4ff;
-  border-color: #cbdcff;
-  color: var(--blue);
-}
-.project-controls svg { width: 19px; height: 19px; fill: currentColor; }
-.project-controls button:not(.autoplay) svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  stroke-width: 1.85;
+.project-window.all-visible #cards {
+  grid-template-columns: repeat(var(--per-view), minmax(0, 1fr));
+  row-gap: 34px;
 }
 @media (max-width:1040px) { .project-window { --per-view: 2; } }
-@media (max-width:560px) {
-  .project-window { --per-view: 1; }
-  .project-controls:not([hidden]) { margin-top: 21px; }
-  .project-controls button { width: 42px; height: 42px; }
-}
+@media (max-width:560px) { .project-window { --per-view: 1; } }
