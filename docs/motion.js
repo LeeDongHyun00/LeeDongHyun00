@@ -3,7 +3,6 @@
   const menu = document.querySelector('#menu');
   const cards = document.querySelector('#cards');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
   // The current section is owned by main.js. Leave its static underline intact
   // until we have a measured desktop navigation target.
@@ -67,30 +66,4 @@
     document.addEventListener('animationend', finish);
     document.addEventListener('animationcancel', finish);
   }
-
-  // Tilt only the artwork, leaving text, focus bounds and the click target flat.
-  if (!cards) return;
-  let pending = 0;
-  cards.addEventListener('pointermove', e => {
-    if (reduced.matches || !finePointer.matches || e.pointerType === 'touch') return;
-    const cover = e.target.closest('.card')?.querySelector('.cover:not(.molip)');
-    if (!cover) return;
-    cancelAnimationFrame(pending);
-    pending = requestAnimationFrame(() => {
-      if (!cover.isConnected || !cover.parentElement.matches(':hover')) return;
-      const rect = cover.getBoundingClientRect();
-      const signed = v => Math.max(-1, Math.min(1, 2 * v - 1));
-      const x = signed((e.clientX - rect.left) / rect.width);
-      const y = signed((e.clientY - rect.top) / rect.height);
-      cover.style.setProperty('--tilt-x', (-2 * y).toFixed(2) + 'deg');
-      cover.style.setProperty('--tilt-y', (2.75 * x).toFixed(2) + 'deg');
-    });
-  }, { passive: true });
-  cards.addEventListener('pointerout', e => {
-    const card = e.target.closest('.card');
-    if (!card || card.contains(e.relatedTarget)) return;
-    const cover = card.querySelector('.cover');
-    cover?.style.removeProperty('--tilt-x');
-    cover?.style.removeProperty('--tilt-y');
-  });
 })();

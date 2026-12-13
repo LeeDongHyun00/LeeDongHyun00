@@ -1,0 +1,44 @@
+/* The third cell supplies the empty left half of the conveyor.
+   887 source pixels separate the two aligned factory illustrations. */
+@supports (clip-path: polygon(0 0, 100% 0, 0 100%)) {
+  .cover.piggyfactory::before,
+  .cover.piggyfactory::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    pointer-events: none;
+  }
+  .cover.piggyfactory::before {
+    background-position-x: 99.9258%;
+    clip-path: inset(0 51.5% 0 0);
+  }
+  /* Trace the first pig and coin at the sheet's 301.4% × 402% scale.
+     No part of the housing, belt or ground shadow travels with them. */
+  .cover.piggyfactory::after {
+    clip-path: polygon(
+      13.81% 55.81%, 14.94% 55.81%, 14.94% 54.11%, 16.53% 54.11%, 16.53% 52.75%, 18.79% 52.75%,
+      18.79% 53.77%, 20.61% 53.77%, 21.29% 52.41%, 22.42% 52.41%, 22.42% 51.39%, 24.46% 51.39%,
+      24.46% 48.33%, 25.37% 48.33%, 25.37% 46.97%, 26.50% 46.97%, 26.50% 45.27%, 29.90% 45.27%,
+      29.90% 46.29%, 31.03% 46.29%, 31.03% 47.99%, 32.16% 47.99%, 32.16% 52.07%, 33.30% 52.07%,
+      33.30% 51.39%, 35.56% 51.39%, 35.56% 52.75%, 36.47% 52.75%, 36.47% 56.49%, 37.15% 56.49%,
+      37.15% 58.54%, 37.60% 58.54%, 37.60% 60.58%, 38.74% 60.58%, 38.74% 61.94%, 39.19% 61.94%,
+      39.19% 68.06%, 38.74% 68.06%, 38.74% 69.42%, 38.06% 69.42%, 38.06% 70.78%, 36.70% 70.78%,
+      36.70% 71.46%, 36.02% 71.46%, 36.02% 74.18%, 35.11% 74.18%, 35.11% 75.20%, 33.07% 75.20%,
+      33.07% 76.56%, 32.39% 76.56%, 32.39% 77.58%, 28.77% 77.58%, 28.77% 76.90%, 28.09% 76.90%,
+      28.09% 74.52%, 24.91% 74.52%, 24.91% 76.56%, 24.01% 76.56%, 24.01% 77.24%, 20.15% 77.24%,
+      20.15% 75.88%, 19.47% 75.88%, 19.47% 71.46%, 18.57% 71.46%, 18.57% 70.10%, 17.66% 70.10%,
+      17.66% 67.38%, 16.75% 67.38%, 16.75% 63.64%, 15.17% 63.64%, 15.17% 62.28%, 13.81% 62.28%
+    );
+  }
+}
+@keyframes piggy-conveyor {
+  0%, 100% { transform: translate(0, 0); }
+  25%, 75% { transform: translate(16.3164%, -5.1015%); }
+  50% { transform: translate(32.6328%, -10.203%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card:is(:hover, :focus-within) .cover.piggyfactory::after {
+    animation: piggy-conveyor 1.24s steps(1, end) infinite;
+  }
+}

@@ -1,0 +1,69 @@
+/* The two scenes share a transparent prop sheet. Only the left 1220 of
+   its 1774 pixels belong to the controller. The rest holds the bottle. */
+.cover.trex {
+  background: url("gym-stage.svg") center / 100% 100% no-repeat,
+              radial-gradient(ellipse at 47% 43%, #efe4ff, #d5bfff);
+}
+.trex .bottle {
+  position:absolute;
+  width:23.4%;
+  height:54.8%;
+  left:69.8%;
+  top:41.7%;
+  background:url("play-gear.png") right center / 312.25% 100% no-repeat;
+}
+.cover.trex::before, .cover.trex::after {
+  content:"";
+  position:absolute;
+  width:62.6%;
+  aspect-ratio:1;
+  left:9.5%;
+  top:1.8%;
+  background:url("trex-curl.png") 0 0 / 300% 100% no-repeat;
+}
+/* Keep the head and feet from the same cel. Restrict subsequent cels
+   to the lifting action, with an overlap at the two cut lines. */
+.cover.trex::before {
+  mask-image:linear-gradient(#000 34%, transparent 34% 79%, #000 79%);
+}
+.cover.trex::after {clip-path:inset(33.7% 0 20.7%)}
+@keyframes curl {
+  0%,100%{background-position-x:0}
+  25%,75%{background-position-x:50%}
+  50%{background-position-x:100%}
+}
+.cover.darktide {
+  background: url("pad-stage.svg") center / 100% 100% no-repeat,
+              radial-gradient(ellipse at 50% 41%, #e1e6ff, #b6bffb);
+}
+.gamepad {
+  position:absolute;
+  left:7.7%;
+  top:2%;
+  width:84.6%;
+  height:92.3%;
+  background:url("play-gear.png") left center / 145.4% 100% no-repeat;
+  transform-origin:50% 56%;
+}
+.gamepad::before, .gamepad::after {
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  opacity:0;
+  background:url("pad-rumble.svg") center / 100% 100% no-repeat;
+}
+.gamepad::after {transform:scaleX(-1)}
+@keyframes rumble {
+  0%,50%,100% {transform:none}
+  25% {transform:translate(1.5%,-1.7%) rotate(5deg)}
+  75% {transform:translate(-1.5%,-1.7%) rotate(-5deg)}
+}
+@keyframes rumble-a {0%,50%,100%{opacity:0}25%{opacity:1}}
+@keyframes rumble-b {0%,100%{opacity:0}75%{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .card:is(:hover,:focus-within) .trex::after {animation:curl 1.16s steps(1,end) infinite}
+  .card:is(:hover,:focus-within) .gamepad {animation:rumble .6s steps(1,end) infinite}
+  .card:is(:hover,:focus-within) .gamepad::before {animation:rumble-a .6s steps(1,end) infinite}
+  .card:is(:hover,:focus-within) .gamepad::after {animation:rumble-b .6s steps(1,end) infinite}
+}

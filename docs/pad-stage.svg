@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 300">
+ <defs><path id="shine" d="M-3-13H3V-3H13V3H3V13H-3V3H-13V-3H-3Z" fill="white"/></defs>
+ <path fill="#6261bd" opacity=".64" d="M93 254H127V251H163V248H286V251H332V254H364V257H379V261H388V267H369V270H329V273H266V276H177V274H123V271H96V268H72V265H63V260H77V257H93Z"/>
+ <path fill="#464597" opacity=".45" d="M87 258H164V265H87ZM287 258H362V265H287Z"/>
+ <use href="#shine" x="40" y="97"/>
+ <use href="#shine" x="408" y="210"/>
+</svg>

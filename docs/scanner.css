@@ -1,0 +1,64 @@
+/* Coordinates refer to the 1330 × 1182 sheet at 301.4% × 402%.
+   Reuse the existing art at the same scale as the stationary cover. */
+.cover.kwater::before,
+.cover.ksuperpower::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: inherit;
+  background-size: inherit;
+  background-repeat: no-repeat;
+  background-position: 99.926% var(--row);
+}
+
+/* Sample the unlit crown once from cell 3, clear of its lower scanline.
+   The brackets, warning sign, helmet and shadow never change frames. */
+.cover.kwater::before {
+  clip-path: polygon(20% 30%, 35% 30%, 35% 16%, 57% 16%, 57% 28%,
+                     68% 28%, 68% 33%, 75% 33%, 75% 53%, 20% 53%);
+  mask-image: linear-gradient(transparent 16%, black 23% 46%, transparent 53%);
+}
+.cover.kwater::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 46.2%;
+  top: 35.4%;
+  width: 54.4%;
+  height: 23%;
+  transform: translate(-50%, -50%);
+  background: url("kwater-beam.svg") center / 100% 100% no-repeat;
+}
+@keyframes helmet-scan {
+  0%, 100% { left: 46.2%; top: 35.4%; width: 54.4%; }
+  25%, 75% { left: 48.9%; top: 53.4%; width: 63%; }
+  50%      { left: 46.3%; top: 74.9%; width: 59.4%; }
+}
+
+/* The wink changes just the right eye. The smile changes both eyes,
+   inside the dark screen, leaving the chassis and puzzle untouched. */
+.cover.ksuperpower::before { opacity: 0; }
+@keyframes robot-expression {
+  0%, 100% { opacity: 0; }
+  25%, 75% {
+    opacity: 1;
+    background-position-x: 49.967%;
+    clip-path: polygon(40.5% 44%, 52% 43.5%, 53.8% 46%, 53.8% 62.6%,
+                       52% 64.5%, 40.5% 65%, 40.5% 63%, 40.5% 46%);
+  }
+  50% {
+    opacity: 1;
+    background-position-x: 99.926%;
+    clip-path: polygon(29% 45%, 52% 43.5%, 53.8% 46%, 53.8% 62.6%,
+                       52% 64.5%, 29% 66%, 26.8% 63%, 26.8% 48%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card:is(:hover,:focus-within) .cover.kwater::after {
+    animation: helmet-scan 1.08s steps(1,end) infinite;
+  }
+  .card:is(:hover,:focus-within) .cover.ksuperpower::before {
+    animation: robot-expression 1.32s steps(1,end) infinite;
+  }
+}

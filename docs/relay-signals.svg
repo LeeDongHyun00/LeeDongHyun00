@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1.066 591.655 882.548 294.03" preserveAspectRatio="none">
+  <defs>
+    <g id="dot">
+      <path fill="#122cb8" d="M-10-5H10V8H7V13H-7V10H-10Z"/>
+      <path fill="#fff" d="M-7-10H7V-7H10V7H7V10H-7V7H-10V-7H-7Z"/>
+      <path fill="#f7eff5" d="M-7-7H7V7H-7Z"/>
+      <path fill="#e0e1ff" d="M-7 7H7V10H-7Z"/>
+    </g>
+    <path id="glint" d="M-3-10H3V-3H10V3H3V10H-3V3H-10V-3H-3Z"/>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#1146ed"/>
+      <stop offset="1" stop-color="#0912ae"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#44ebff"/>
+      <stop offset=".55" stop-color="#19b6ff"/>
+      <stop offset="1" stop-color="#0c76fe"/>
+    </linearGradient>
+  </defs>
+  <use href="#dot" x="169" y="703"/>
+  <use href="#glint" x="255" y="763" fill="white"/>
+  <g transform="translate(441.274)">
+    <use href="#dot" x="169" y="703"/>
+    <use href="#dot" x="203" y="701"/>
+    <!-- An enlarged pixel heart inside the same speech balloon. -->
+    <path fill="url(#ink)" d="M242 741H263V748H277V741H298V748H305V755H312V776H305V783H298V790H291V797H284V804H277V811H263V804H256V797H249V790H242V783H235V776H228V755H235V748H242Z"/>
+    <path fill="url(#blue)" d="M242 748H263V755H277V748H298V755H305V776H298V783H291V790H284V797H277V804H263V797H256V790H249V783H242V776H235V755H242Z"/>
+    <path fill="#075ee8" d="M235 769H242V776H249V783H256V790H263V797H277V790H284V783H291V776H298V769H305V776H298V783H291V790H284V797H277V804H263V797H256V790H249V783H242V776H235Z"/>
+    <path fill="#fff" d="M242 755H249V748H256V755H249V762H242ZM284 748H291V755H284Z"/>
+    <use href="#glint" x="224" y="788" fill="#22a3ff"/>
+    <use href="#glint" x="318" y="753" fill="#22a3ff"/>
+  </g>
+</svg>

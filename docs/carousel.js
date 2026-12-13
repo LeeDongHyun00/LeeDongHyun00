@@ -1,6 +1,11 @@
 'use strict';
 window.initCarousel = function initCarousel({ projects, cards, filters, tags, summaries, results }) {
   const teams = new Set(['trex', 'piggyfactory', 'kwater']);
+  const artwork = {
+    molip: '<span class="alarm"></span>',
+    trex: '<span class="bottle"></span>',
+    darktide: '<span class="gamepad"></span>'
+  };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const count = document.getElementById('count');
   const dialog = document.getElementById('project');
@@ -92,7 +97,7 @@ window.initCarousel = function initCarousel({ projects, cards, filters, tags, su
     filters.forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
     cards.innerHTML = items.map((p, i) => `
       <div class="card" data-position="${i}"><a href="#${p.id}" class="case-link" aria-haspopup="dialog">
-        <span class="cover ${p.id}" aria-hidden="true">${p.id === 'molip' ? '<span class="alarm"></span>' : ''}</span>
+        <span class="cover ${p.id}" aria-hidden="true">${artwork[p.id] || ''}</span>
         <h3>${p.name}<small>${teams.has(p.id) ? '4인 팀' : '개인'}</small></h3>
         <p>${p.subtitle}</p><span class="outcome">${results[p.id] || ''}</span>${tags(summaries[p.id] || p.tech.slice(0, 3))}
       </a>

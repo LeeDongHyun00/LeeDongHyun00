@@ -1,0 +1,22 @@
+/* The first cell stays intact beneath two transparent, precisely registered
+   overlays. The SVG view boxes compensate for the sprite's cropped gutters. */
+@media (prefers-reduced-motion:no-preference) {
+  .cover.wordrelay::after, .cover.cawiki::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:0 0 / 200% 100% no-repeat;
+    pointer-events:none;
+    opacity:0;
+  }
+  .cover.wordrelay::after { background-image:url("relay-signals.svg") }
+  .cover.cawiki::after { background-image:url("cpu-signals.svg") }
+  .card:is(:hover,:focus-within) .cover:is(.wordrelay,.cawiki)::after {
+    animation:signal-pulse 1s steps(1,end) infinite;
+  }
+  @keyframes signal-pulse {
+    0%,100% { opacity:0; background-position:0 0 }
+    25%,75% { opacity:1; background-position:0 0 }
+    50% { opacity:1; background-position:100% 0 }
+  }
+}

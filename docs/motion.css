@@ -48,16 +48,7 @@
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .btn:hover:not(:active) { translate: 0 -2px; }
-  .card .cover {
-    transition: transform .32s cubic-bezier(.2,.75,.25,1), box-shadow .22s ease;
-  }
-  .card:hover .cover:not(.molip) {
-    transform: perspective(820px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-    box-shadow: 0 10px 23px -12px #21386952;
-    transition-duration: .13s, .22s;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card:hover { transform: none; }
   #menu.tracking::after { transition: none; }
 }
