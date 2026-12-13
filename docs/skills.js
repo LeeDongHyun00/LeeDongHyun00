@@ -40,7 +40,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const matter = window.Matter;
   const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
-  let active = null, shown = false, drag, engine, floor, width, height;
+  let active = null, shown = false, entered = false, drag, engine, floor, width, height;
   let startTime = 0, last = 0, accumulator = 0, frame = 0, step = 1000 / 90;
   const items = technologies.map(([name, icon, shape, scale, surface, mark]) => {
     const node = document.createElement('button');
@@ -250,15 +250,26 @@
     run();
   }
   setup();
-  replay.addEventListener('click',setup);
+  replay.addEventListener('click',()=>{
+    entered = true;
+    const rect = field.getBoundingClientRect();
+    shown = rect.top < innerHeight && rect.bottom > 0;
+    setup();
+  });
   reduce.addEventListener('change',setup);
   document.addEventListener('visibilitychange',run);
   if ('ResizeObserver' in window) new ResizeObserver(() => {
     if (field.clientWidth!==width || (engine && field.clientHeight!==height)) setup();
   }).observe(field);
-  if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
-    shown=entry.isIntersecting && entry.intersectionRatio>=.24;
+  // A sliver of the field is visible below Projects on tall phones.
+  // Wait for the first drop until visitors can actually see it.
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries=>{
+    const entry = entries[entries.length - 1];
+    const visibleHeight = entry.rootBounds?.height ?? innerHeight;
+    const threshold = visibleHeight < 360 ? .2 : visibleHeight < 480 ? .4 : .65;
+    if (entry.isIntersecting && entry.intersectionRatio >= threshold) entered = true;
+    shown = entry.isIntersecting && entered;
     if (shown) run();
-  }, {threshold:.24}).observe(field);
+  }, {threshold:[0, .2, .4, .65]}).observe(field);
   else {shown=true;run();}
 })();
