@@ -10,7 +10,7 @@ const reset = factory.querySelector('.reset-view');
 const steps = Array.from(factory.querySelectorAll('.stations button'));
 
 function setup() {
-  const renderer = new T.WebGLRenderer({canvas, alpha:true, antialias:true, powerPreference:'low-power'});
+  const renderer = new T.WebGLRenderer({canvas, alpha:true, preserveDrawingBuffer:true, antialias:true, powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
@@ -138,7 +138,10 @@ function setup() {
       if(motion.matches||Math.abs(delta)<.0005) view[k]=goal[k];
       else {view[k]+=delta*(1-Math.exp(-10*dt));moving=true}
     }
-    const w=Math.max(view.width,view.width/1.76*aspect);
+    const depth=10.4*Math.abs(Math.sin(view.yaw))+3.8*Math.abs(Math.cos(view.yaw));
+    const neededHeight=depth*Math.sin(view.tilt)+3.3*Math.cos(view.tilt)+.32;
+    const framing=clamp((view.width-6.3)/5.55,0,1);
+    const w=Math.max(view.width,view.width/1.76*aspect,framing*neededHeight*aspect);
     camera.left=-w/2; camera.right=w/2;
     camera.top=w/(2*aspect); camera.bottom=-camera.top;
     const {x,y,yaw,tilt}=view;

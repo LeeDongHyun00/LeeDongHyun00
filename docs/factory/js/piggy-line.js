@@ -34,7 +34,10 @@ for (const key of ['1', '2', '3']) {
   panel.appendChild(sec);
 }
 function pct(s, v) { return ((v - s.min) / (s.max - s.min)) * 100; }
-function exceeded(s) { return s.val > s.thr || (s.thrLow != null && s.val < s.thrLow); }
+function exceeded(s) {
+  const reading = Number(fmt(s));
+  return reading > s.thr || (s.thrLow != null && reading < s.thrLow);
+}
 function fmt(s) { return s.val.toFixed(s.dec || 0); }
 
 function paintSensor(s) {
@@ -98,12 +101,12 @@ function start(scenario) {
 function reset(full = true) {
   clearTimeout(S.ovTimer);
   window.PLANT?.close();
-  S.mode = 'idle'; S.t = 0; S.alarmT = 0; S.glaze = 0; S.rejected = false; S.counted = false; S.cause = [];
+  S.rejectX = null; S.mode = 'idle'; S.t = 0; S.alarmT = 0; S.glaze = 0; S.rejected = false; S.counted = false; S.cause = [];
   press.platen.position.y = 1.78;
   qc.probe.position.y = 1.28;
   qc.beam.visible = false;
   pack.arm.rotation.y = 0;
-  for (const s of SENSORS) { s.val = s.def; rows[s.id].input.value = s.def; paintSensor(s); }
+  for (const s of SENSORS) { s.val = s.def; rows[s.id].input.disabled = false; rows[s.id].input.value = s.def; paintSensor(s); }
   if (full) { S.cycle = 0; S.done = 0; S.reject = 0; el.cyc.textContent = '0'; el.done.textContent = '0'; el.rej.textContent = '0'; clearLog(); }
   piggy.visible = false;
   piggy.position.set(-3.85, PIG_Y, 0);
@@ -186,7 +189,10 @@ document.getElementById('btn-copy-log').addEventListener('click', async (ev) => 
 window.PLANT_FEED = () => SENSORS.map((s) => ({ id: s.id, val: s.val }));
 function raiseAlarm(cause) {
   if (S.mode === 'alarm') return;
-  S.mode = 'alarm'; S.alarmT = 0; S.cause = cause;
+  S.canReject = S.mode === 'run' && !S.counted && piggy.visible;
+  S.mode = 'alarm'; S.alarmT = 0;
+  S.cause = cause.map(s => ({...s}));
+  for (const row of Object.values(rows)) row.input.disabled = true;
   document.body.classList.add('alarm');
   setPhase('라인 정지 — 임계값 초과');
   paintStatus();
@@ -220,7 +226,7 @@ document.getElementById('btn-reset').onclick = () => reset(true);
 
 function spike(id, target, p) {
   const s = SENSORS.find((v) => v.id === id);
-  s.val = s.def + (target - s.def) * p;
+  s.val = Number((s.def + (target - s.def) * p).toFixed(s.dec || 0));
   rows[s.id].input.value = s.val;
   paintSensor(s);
 }
@@ -256,7 +262,13 @@ function frame(now) {
 
     if (S.scenario === 'fault') {
       const p = ease(seg(t, 8.6, 9.7));
-      if (p > 0) { spike('temp', 297, p); spike('vibration', 15.6, p); evaluate(); }
+      if (p > 0) {
+        // Ramp to the limits together, then inject one synchronized fault sample.
+        const fault = p >= .99;
+        spike('temp', fault ? 297 : 280, fault ? 1 : p);
+        spike('vibration', fault ? 15.6 : 12, fault ? 1 : p);
+        evaluate();
+      }
     }
     for (const s of SENSORS) {
       if (s.ticks) { s.val = Math.min(s.max, s.val + dt * 1.2); rows[s.id].input.value = s.val; paintSensor(s); }
@@ -285,13 +297,18 @@ function frame(now) {
     qc.beam.visible = false;
     // reject sequence: pusher shoves the part off the line into the bin
     const p = ease(seg(S.alarmT, 1.4, 2.4));
+    if (S.canReject) {
+      if (S.rejectX == null) S.rejectX = piggy.position.x;
+      const q = ease(seg(S.alarmT, 0, 1.4));
+      piggy.position.x = S.rejectX + (2.6 - S.rejectX) * q;
+    }
     qc.pusher.position.z = -0.52 + 0.5 * p;
-    if (p > 0.35 && !S.rejected) {
+    if (S.canReject && p > 0.35 && !S.rejected) {
       S.rejected = true; S.reject += 1; el.rej.textContent = String(S.reject);
       snapshot('불량');           // 어떤 센서가 임계를 넘겨 걸러졌는지 함께 기록된다
     }
     const d = ease(seg(S.alarmT, 1.7, 3.1));
-    if (d > 0) {
+    if (S.canReject && d > 0) {
       piggy.position.z = 0 + 1.1 * d;
       piggy.position.y = PIG_Y - 0.62 * clamp01((d - 0.45) / 0.55);
       piggy.rotation.x = 1.4 * d;

@@ -347,7 +347,9 @@
       const THREE = this._THREE;
       const camera = this._camera, controls = this._controls;
       const target = new THREE.Vector3(0, 1.15, 0);
-      const view = new THREE.Vector3(5.4, 4.3, 10).normalize();
+      const view = (this.clientWidth < 650
+        ? new THREE.Vector3(3.35, 3.5, 10)
+        : new THREE.Vector3(5.4, 4.3, 10)).normalize();
       const right = new THREE.Vector3().crossVectors(camera.up, view).normalize();
       const up = new THREE.Vector3().crossVectors(view, right);
       const tanY = Math.tan(camera.fov * Math.PI / 360);
