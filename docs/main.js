@@ -7,6 +7,12 @@ const dialog = $('#project');
 const cards = $('#cards');
 const filters = [...document.querySelectorAll('[data-mode]')];
 const pageTitle = document.title;
+const results = {
+  molip: '휴대폰과 PC의 타이머 동기화',
+  trex: '자세 분석 CPU 사용률 33~43%로 개선',
+  wordrelay: '게임방마다 독립적으로 차례 관리',
+  cawiki: '목록 화면 LCP 7.08초에서 2.06초로 단축'
+};
 const summaries = {
   molip: ['React', 'TypeScript', 'Supabase'],
   trex: ['Kotlin', 'MediaPipe', 'Compose'],
@@ -22,7 +28,7 @@ function renderCards(mode) {
     <a href="#${p.id}" class="card" aria-haspopup="dialog">
       <span class="cover ${p.id}" aria-hidden="true"></span>
       <h3>${p.name}<small>${team(p) ? '4인 팀' : '개인'}</small></h3>
-      <p>${p.subtitle}</p>${tags(summaries[p.id])}
+      <p>${p.subtitle}</p><span class="outcome">${results[p.id]}</span>${tags(summaries[p.id])}
     </a>`).join('');
   $('#count').textContent = '대표 프로젝트 ' + visible.length + '개';
 }
