@@ -112,5 +112,94 @@ window.cases = [
       { label: 'GitHub', url: 'https://github.com/LeeDongHyun00/CAwiki' },
       { label: '성능 측정 기록', url: 'https://github.com/LeeDongHyun00/CAwiki/blob/main/docs/rendering-audit.md' }
     ]
+  },
+  {
+    id: 'piggyfactory',
+    name: 'PiggyFactory',
+    subtitle: '3D 생산 라인 시뮬레이터',
+    intro: '돼지 저금통이 사출, 유약 도장, 두께·경도 검사, 포장을 거치는 과정을 3D로 재현했습니다. 제조 데이터 분석 교육에서 4인 팀으로 공장 관제 화면을 만들어 8팀 중 1위를 했습니다.',
+    role: '4인 팀 · 제조 데이터 분석 및 관제 화면 개발',
+    date: '2026.08',
+    tech: ['Three.js', 'JavaScript', 'HTML', 'CSS'],
+    sections: [
+      {
+        title: '설비가 멈춘 원인을 한 화면에서 찾기',
+        body: '설비 가동이 중단됐을 때의 센서값을 기준으로 주의와 경고를 구분했습니다. 시뮬레이터에서는 정상 사이클과 경고 사이클을 번갈아 실행하면서 온도와 진동 변화가 제품 판정에 미치는 영향을 볼 수 있습니다.'
+      },
+      {
+        title: '제품별로 센서 9종의 측정값 기록',
+        body: '현재 센서값만으로는 이미 배출된 제품의 불량 원인을 찾기 어렵습니다. 제품을 판정하는 순간의 센서값 9개를 함께 저장하고, 기준을 벗어난 항목을 생산 이력에 표시했습니다. 이력은 스프레드시트에 붙여 넣어 비교할 수 있습니다.'
+      }
+    ],
+    links: [
+      { label: '3D 시뮬레이터 열기', url: 'https://leedonghyun00.github.io/workshop_piggyFactory/' },
+      { label: 'GitHub', url: 'https://github.com/LeeDongHyun00/workshop_piggyFactory' }
+    ]
+  },
+  {
+    id: 'kwater',
+    name: 'K-water AI',
+    subtitle: '공사 현장 위험 분류 모델',
+    intro: 'K-water AI 경진대회에서 공사 현장 사진을 분석해 위험도를 분류하고 예방책을 제시하는 모델을 4명이 함께 개발했습니다.',
+    role: '4인 팀 · 현장 사진 분석 및 위험 분류',
+    date: '2026.11 – 2026.12',
+    tech: ['Computer Vision', 'LLM'],
+    sections: [
+      {
+        title: '사진에서 찾은 위험 요인을 예방책으로 연결',
+        body: '현장 사진에서 위험 수준을 판별하고, 어떤 조치가 필요한지 설명하는 것이 목표였습니다. 이미지 분석 도구와 언어 모델을 연결해 위험도와 예방책을 함께 제시했습니다.'
+      },
+      {
+        title: '사진 200장을 3분 10초에 처리',
+        body: '첫 제출 때는 제한 시간인 30분을 넘겨 채점받지 못했습니다. 처리 시간을 일정하게 제한하는 구조로 바꾼 뒤 사진 200장을 3분 10초 만에 분석했습니다.'
+      }
+    ],
+    links: []
+  },
+  {
+    id: 'darktide',
+    name: 'Darktide DualSense',
+    subtitle: 'PC 게임용 컨트롤러 모드',
+    intro: 'PC판 Darktide에서 USB로 연결한 DualSense 컨트롤러의 적응형 트리거를 사용할 수 있게 만든 베타 모드입니다.',
+    role: '1인 개발 · 컨트롤러 연동 및 모드 배포',
+    date: '2026.12',
+    tech: ['Lua', 'DualSense', 'Darktide Mod Framework'],
+    sections: [
+      {
+        title: 'PC에서 콘솔용 트리거 효과 재현',
+        body: '게임 파일에 남아 있던 PS5 전용 트리거 코드를 찾아 PC에서도 동작하도록 연결했습니다. 이 코드가 계산한 값을 USB로 컨트롤러에 전달해 원래의 조작감을 살렸습니다.'
+      },
+      {
+        title: '게임 업데이트에 대비한 예외 처리',
+        body: '게임 업데이트로 코드가 맞지 않으면 해당 기능만 꺼지고 게임은 계속 실행되도록 만들었습니다. Bluetooth로 연결한 경우에는 안내 문구를 표시하고 트리거 기능을 끕니다.'
+      }
+    ],
+    links: [
+      { label: 'GitHub', url: 'https://github.com/LeeDongHyun00/darktide-dualsense' },
+      { label: '릴리스 보기', url: 'https://github.com/LeeDongHyun00/darktide-dualsense/releases' }
+    ]
+  },
+  {
+    id: 'ksuperpower',
+    name: 'k-superpower',
+    subtitle: '비개발자를 위한 Codex 플러그인',
+    intro: '처음 코딩을 접하는 사람도 평소 쓰는 말로 프로그램 제작을 맡길 수 있도록 오픈 소스 Superpowers에 스킬 5개와 공통 규칙 6개를 추가했습니다.',
+    role: '1인 개발 · 에이전트 행동 규칙 설계 및 비교 실험',
+    date: '2026.10 – 2026.11',
+    tech: ['Codex', 'Markdown', 'Superpowers'],
+    sections: [
+      {
+        title: '“계속”이 어디까지 허용하는지 정하기',
+        body: '사용자가 단순히 다음 작업을 요청했는데도 에이전트가 외부에 공개 배포를 시도한 사례가 있었습니다. 합의한 작업 범위를 문서로 남기고, 배포나 원본 삭제처럼 되돌리기 어려운 작업에는 별도의 명시적인 허락이 필요하도록 규칙을 정했습니다.'
+      },
+      {
+        title: '잘못된 전제를 따르는 응답이 줄었는지 검증',
+        body: '한국어로 작성한 새로운 시나리오 6개를 사용해 기존 플러그인과 비교했습니다. 가상 사용자의 잘못된 전제를 그대로 따른 응답은 각 12회 중 4회에서 2회로 줄었습니다.'
+      }
+    ],
+    links: [
+      { label: '설치 안내', url: 'https://leedonghyun00.github.io/k-superpower/' },
+      { label: 'GitHub', url: 'https://github.com/LeeDongHyun00/k-superpower' }
+    ]
   }
 ];

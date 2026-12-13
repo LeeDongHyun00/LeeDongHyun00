@@ -8,35 +8,27 @@ const cards = $('#cards');
 const filters = [...document.querySelectorAll('[data-mode]')];
 const pageTitle = document.title;
 const results = {
+  piggyfactory: '센서 9종으로 불량 원인 추적',
+  kwater: '사진 200장을 3분 10초에 분석',
+  darktide: 'USB 연결 시 적응형 트리거 지원',
+  ksuperpower: '잘못된 전제 수용을 12회 중 4회에서 2회로 개선',
   molip: '휴대폰과 PC의 타이머 동기화',
   trex: '자세 분석 CPU 사용률 33~43%로 개선',
   wordrelay: '게임방마다 독립적으로 차례 관리',
   cawiki: '목록 화면 LCP 7.08초에서 2.06초로 단축'
 };
 const summaries = {
+  piggyfactory: ['Three.js', 'JavaScript'],
+  kwater: ['Computer Vision', 'LLM'],
+  darktide: ['Lua', 'DualSense'],
+  ksuperpower: ['Codex', 'Markdown'],
   molip: ['React', 'TypeScript', 'Supabase'],
   trex: ['Kotlin', 'MediaPipe', 'Compose'],
   wordrelay: ['Rust', 'WebSocket', 'TypeScript'],
   cawiki: ['Three.js', 'WebAssembly']
 };
 const tags = items => '<div class="tags">' + items.map(t => '<span>' + t + '</span>').join('') + '</div>';
-const team = p => p.id === 'trex';
-
-function renderCards(mode) {
-  const visible = projects.filter(p => mode === 'all' || team(p) === (mode === 'team'));
-  cards.innerHTML = visible.map(p => `
-    <a href="#${p.id}" class="card" aria-haspopup="dialog">
-      <span class="cover ${p.id}" aria-hidden="true"></span>
-      <h3>${p.name}<small>${team(p) ? '4인 팀' : '개인'}</small></h3>
-      <p>${p.subtitle}</p><span class="outcome">${results[p.id]}</span>${tags(summaries[p.id])}
-    </a>`).join('');
-  $('#count').textContent = '대표 프로젝트 ' + visible.length + '개';
-}
-renderCards('all');
-filters.forEach(button => button.addEventListener('click', () => {
-  filters.forEach(item => item.setAttribute('aria-pressed', item === button));
-  renderCards(button.dataset.mode);
-}));
+window.initCarousel({projects,cards,filters,tags,summaries,results});
 
 function setMenu(open) {
   toggle.setAttribute('aria-expanded', open);
@@ -83,7 +75,7 @@ function route() {
     <p>${p.intro}</p><p class="meta">${p.date}<br>${p.role}</p>
     ${tags(p.tech)}
     <div class="actions">${p.links.map((l,i) => `<a class="btn ${i ? '' : 'primary'}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</div>
-    ${media[p.id]}
+    ${media[p.id] || ""}
     ${p.sections.map(s => `<article><h3>${s.title}</h3><p>${s.body}</p></article>`).join('')}`;
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
@@ -98,7 +90,7 @@ function dismiss() {
 }
 cards.addEventListener('click', e => {
   const link = e.target.closest('a');
-  if(!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if(!link || !link.getAttribute('href').startsWith('#') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   history.pushState({fromPortfolio:true}, '', link.hash);
   route();
