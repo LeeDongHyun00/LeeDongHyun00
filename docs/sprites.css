@@ -51,7 +51,7 @@
   width:100%;
   height:100%;
   opacity:0;
-  background:url("pad-rumble.svg") center / 100% 100% no-repeat;
+  background:url("pad-rumble.svg?v=9") center / 100% 100% no-repeat;
 }
 .gamepad::after {transform:scaleX(-1)}
 @keyframes rumble {

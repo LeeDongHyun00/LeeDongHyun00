@@ -1,6 +1,7 @@
 .wrap{width:min(1200px,89%)}
 .hero{grid-template-columns:51% 49%;padding-block:clamp(50px,4.3vw,66px) clamp(45px,4vw,64px)}
 .copy p{font-size:clamp(1.04rem,1.35vw,1.24rem);line-height:1.7;text-wrap:balance}
+.keep-phrase{display:inline-block;max-width:100%}
 h1{font-size:clamp(4.25rem,6.5vw,6rem)}
 .btn{min-height:52px;letter-spacing:-.015em}
 .primary{box-shadow:0 5px 14px -6px #1557ff75}
