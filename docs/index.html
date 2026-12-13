@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="풀스택 개발자 이동현의 웹·모바일 프로젝트. Molip, TREX, Wordrelay, CAwiki의 설계와 운영, 성능 개선 과정을 소개합니다.">
+<title>이동현 · 풀스택 개발자</title>
+<link rel="icon" href="cat.svg">
+<link rel="stylesheet" href="style.css">
+<script src="cases.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.06-.73.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.75.82 1.2 1.85 1.2 3.12 0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="folder" viewBox="0 0 32 28"><path fill="#0744bf" d="M0 2h13v2h3v2h14v3h2v16h-2v2H2v-2H0Z"/><path fill="#488bff" d="M2 4h10v2h2v2h14v15H2Z"/><path fill="white" d="M5 10h22v5H5z"/><path fill="#165aff" d="M2 14h14v-2h14v13H2z"/><path fill="#74b3ff" d="M2 14h14v2H2zm14-2h14v2H16z"/></symbol>
+<symbol id="brackets" viewBox="0 0 32 26"><path fill="currentColor" d="M8 4h4v4H8zm-4 4h4v4H4zm-4 4h4v4H0zm4 4h4v4H4zm4 4h4v4H8zM21 4h4v4h-4zm4 4h4v4h-4zm4 4h3v4h-3zm-4 4h4v4h-4zm-4 4h4v4h-4zM17 1h3v8h-3zm-2 8h3v8h-3zm-2 8h3v8h-3z"/></symbol>
+<symbol id="doc" viewBox="0 0 28 30"><path fill="#1459ff" d="M2 0h17v3h3v3h3v3h2v21H2z"/><path fill="#e0f1ff" d="M5 3h11v9h8v15H5z"/><path fill="#2265ff" d="M8 15h13v3H8zm0 6h10v3H8z"/></symbol>
+</svg>
+<a class="skip" href="#projects">프로젝트로 건너뛰기</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#about"><img src="cat.svg" width="34" height="30" alt="">Donghyun<span>.dev</span></a>
+    <nav id="menu" aria-label="주요 메뉴">
+      <a href="#about" aria-current="location">소개</a><a href="#projects">프로젝트</a><a href="#skills">기술 스택</a><a href="#history">이력</a>
+    </nav>
+    <a class="github" href="https://github.com/LeeDongHyun00" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<main class="wrap">
+  <section id="about" class="hero">
+    <div class="copy">
+      <div class="eyebrow"><svg viewBox="0 0 24 20" aria-hidden="true"><path fill="currentColor" d="M0 1h4v3H0zm4 3h3v3H4zm3 3h4v5H7zm-3 5h3v3H4zm-4 3h4v3H0zm12 0h12v3H12z"/></svg>FULL-STACK DEVELOPER</div>
+      <h1>이동현<span class="cursor" aria-hidden="true"></span></h1>
+      <p>웹과 모바일 앱을 만들고 운영합니다.<br>사용자가 겪는 문제를 화면부터 서버까지 따라가며 해결합니다.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">프로젝트 보기</a>
+        <a class="btn" href="LeeDonghyun.pdf" download="이동현_이력서.pdf"><svg aria-hidden="true"><use href="#download"/></svg>이력서 PDF</a>
+      </div>
+    </div>
+    <img class="desk" src="desk.png" width="1536" height="1024" fetchpriority="high" alt="파란 후드티를 입은 개발자와 책상에 앉은 고양이의 픽셀 일러스트">
+  </section>
+  <section id="projects" class="block">
+    <div class="section-head">
+      <h2><svg aria-hidden="true"><use href="#folder"/></svg>프로젝트</h2>
+      <div class="filters" role="group" aria-label="개발 인원별 필터">
+        <button data-mode="all" aria-pressed="true">전체</button>
+        <button data-mode="solo" aria-pressed="false">개인</button>
+        <button data-mode="team" aria-pressed="false">팀</button>
+      </div>
+    </div>
+    <div class="grid" id="cards"></div><span id="count" class="sr" role="status"></span>
+    <details class="extra"><summary>그 밖의 프로젝트 <span>3</span></summary>
+      <article><time>2026.12</time><div><h3>Darktide DualSense</h3><p>PC에서 듀얼센스의 적응형 트리거를 사용할 수 있도록 게임에 남아 있던 PS5 전용 코드를 연결했습니다.</p></div><a href="https://github.com/LeeDongHyun00/darktide-dualsense" target="_blank" rel="noopener">GitHub</a></article>
+      <article><time>2026.11 – 12</time><div><h3>K-water AI 경진대회</h3><p>4인 팀으로 공사 현장 사진의 위험을 분류했습니다. 첫 제출 때 30분을 넘겨 채점받지 못한 뒤 처리 시간을 제한하도록 구조를 바꿔 200장을 3분 10초 만에 분석했습니다.</p></div></article>
+      <article><time>2026.10 – 11</time><div><h3>k-superpower</h3><p>비개발자를 위한 Codex 플러그인을 만들었습니다. 새 시나리오 6개로 비교했을 때 잘못된 전제를 그대로 따르는 응답이 12회 중 4회에서 2회로 줄었습니다.</p></div><a href="https://github.com/LeeDongHyun00/k-superpower" target="_blank" rel="noopener">GitHub</a></article>
+    </details>
+  </section>
+  <section class="block" id="skills">
+    <h2><svg aria-hidden="true"><use href="#brackets"/></svg>기술 스택</h2>
+    <div class="rows">
+      <article><h3>웹 프론트엔드</h3><div><strong>TypeScript · React · Vite · Three.js</strong><p>실시간 메시지가 도착해도 한글 입력이 끊기지 않도록 화면을 갱신하고, 3D 코드는 필요한 시점에 불러옵니다.</p></div></article>
+      <article><h3>백엔드와 데이터</h3><div><strong>Rust · Axum · Tokio · WebSocket · PostgreSQL · Supabase</strong><p>여러 사용자가 참여하는 게임의 차례를 관리하고, 여러 기기에서 동시에 데이터를 수정할 때 충돌을 처리합니다.</p></div></article>
+      <article><h3>모바일과 비전</h3><div><strong>Kotlin · Compose Multiplatform · CameraX · MediaPipe</strong><p>휴대폰에서 카메라 영상을 분석해 운동 자세를 판별하고, 검증한 동작만 음성으로 안내합니다.</p></div></article>
+      <article><h3>테스트와 운영</h3><div><strong>Playwright · GitHub Actions · Docker · Vercel</strong><p>AI와 함께 코드를 작성할 때는 설계와 검증 기준을 직접 정하고, 배포 전에 데이터베이스 변경과 기기 간 동기화를 테스트합니다.</p></div></article>
+    </div>
+  </section>
+  <section class="block" id="history">
+    <h2><svg aria-hidden="true"><use href="#doc"/></svg>이력</h2>
+    <div class="history">
+      <div><h3>학력과 교육</h3>
+        <div class="entry"><time>2024.03 – 2027.02</time><strong>동양미래대학교 컴퓨터소프트웨어과</strong><p>졸업 예정 · 학점 4.2 / 4.5</p></div>
+        <div class="entry"><time>2022.01 – 2022.07</time><strong>더 휴먼 컴퓨터 아트 아카데미</strong><p>웹 개발 과정 수석 수료</p></div>
+        <h3>자격</h3>
+        <div class="cert"><time>2025.12</time>SQL 개발자(SQLD)</div>
+        <div class="cert"><time>2022.04</time>웹디자인개발기능사</div>
+        <div class="cert"><time>2022.02</time>그래픽기술자격(GTQ) 1급</div>
+      </div>
+      <div><h3>수상과 활동</h3>
+        <div class="entry"><time>2026.11</time><strong>캡스톤디자인 스마트 SW 개발 경진대회 우수상</strong><p>동양미래대학교 · TREX, 약 40팀 중 2위</p></div>
+        <div class="entry"><time>2026.11</time><strong>교육장비 개발 및 아이디어 경진대회 동상</strong><p>한국실천공학교육학회</p></div>
+        <div class="entry"><time>2026.11</time><strong>제5회 AI 스마트워크톤 수료</strong><p>서울시립대학교 · 기업 SNS 홍보 콘텐츠 생성 프로그램 개발</p></div>
+        <div class="entry"><time>2026.08</time><strong>GPT 기반 제조 데이터 분석 교육 1위</strong><p>4인 팀으로 센서 이상을 알리는 공장 관제 화면 개발 · 8팀 중 1위</p><a href="https://github.com/LeeDongHyun00/workshop_piggyFactory" target="_blank" rel="noopener">3D 공장 시뮬레이터 저장소</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a class="logo" href="#about"><img src="cat.svg" alt="" width="28" height="25">Donghyun<span>.dev</span></a><a href="LeeDonghyun.pdf" download="이동현_이력서.pdf">이력서 PDF</a><a href="https://github.com/LeeDongHyun00" target="_blank" rel="noopener">GitHub</a><a href="#about">맨 위로</a></div></footer>
+<dialog id="project" aria-labelledby="project-name">
+  <div class="dialog-top"><span>프로젝트 상세</span><button class="close" autofocus aria-label="닫기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5 19 19M5 19 19 5" stroke="currentColor" stroke-width="2"/></svg></button></div>
+  <div id="detail"></div>
+</dialog>
+</body>
+</html>
