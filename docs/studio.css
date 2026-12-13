@@ -72,6 +72,8 @@ h1{font-size:clamp(4.25rem,6.5vw,6rem)}
 .card .tags{margin-top:11px;font-size:.86rem}
 .card h3{font-size:clamp(1.25rem,1.68vw,1.48rem)}
 .card:has(.darktide) h3{font-size:clamp(1.12rem,1.5vw,1.38rem)}
+.sliding .card:has(.kwater) h3{font-size:clamp(1.06rem,1.52vw,1.35rem)}
+.card:has(.ksuperpower) .outcome{text-wrap:balance}
 #detail .actions:empty{display:none}
 #detail .actions:has(+ article){margin-bottom:0}
 #detail article:last-child{padding-bottom:4px}

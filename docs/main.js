@@ -9,11 +9,8 @@ const filters = [...document.querySelectorAll('[data-mode]')];
 const pageTitle = document.title;
 const results = {
   piggyfactory: '센서 9종으로 불량 원인 추적',
-  kwater: '사진 200장을 3분 10초에 분석',
   darktide: 'USB 연결 시 적응형 트리거 지원',
-  ksuperpower: '잘못된 전제 수용을 12회 중 4회에서 2회로 개선',
   molip: '휴대폰과 PC의 타이머 동기화',
-  trex: '자세 분석 CPU 사용률 33~43%로 개선',
   wordrelay: '게임방마다 독립적으로 차례 관리',
   cawiki: '목록 화면 LCP 7.08초에서 2.06초로 단축'
 };
@@ -71,8 +68,8 @@ function route() {
   setMenu(false);
   document.title = p.name + ' · ' + pageTitle;
   $('#detail').innerHTML = `
-    <h2 id="project-name">${p.name}<span>${p.subtitle}</span></h2>
-    <p>${p.intro}</p><p class="meta">${p.date}<br>${p.role}</p>
+    <h2 id="project-name">${p.name}<span>${p.summary || p.subtitle}</span></h2>
+    <p>${p.intro}</p><p class="meta">${p.date}<br>${p.teamSize > 1 ? p.teamSize + '인 팀 · ' : ''}${p.role}</p>
     ${tags(p.tech)}
     <div class="actions">${p.links.map((l,i) => `<a class="btn ${i ? '' : 'primary'}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</div>
     ${media[p.id] || ""}

@@ -1,6 +1,5 @@
 'use strict';
 window.initCarousel = function initCarousel({ projects, cards, filters, tags, summaries, results }) {
-  const teams = new Set(['trex', 'piggyfactory', 'kwater']);
   const artwork = {
     molip: '<span class="alarm"></span>',
     trex: '<span class="bottle"></span>',
@@ -90,7 +89,7 @@ window.initCarousel = function initCarousel({ projects, cards, filters, tags, su
     mode = nextMode;
     dragging = null;
     offset = pitch = 0;
-    const items = projects.filter(p => mode === 'all' || teams.has(p.id) === (mode === 'team'));
+    const items = projects.filter(p => mode === 'all' || (p.teamSize > 1) === (mode === 'team'));
     sliding = items.length > 4 && !reduce.matches;
     viewport.classList.toggle('sliding', sliding);
     viewport.classList.toggle('all-visible', !sliding && items.length > 4);
@@ -98,8 +97,8 @@ window.initCarousel = function initCarousel({ projects, cards, filters, tags, su
     cards.innerHTML = items.map((p, i) => `
       <div class="card" data-position="${i}"><a href="#${p.id}" class="case-link" aria-haspopup="dialog">
         <span class="cover ${p.id}" aria-hidden="true">${artwork[p.id] || ''}</span>
-        <h3>${p.name}<small>${teams.has(p.id) ? '4인 팀' : '개인'}</small></h3>
-        <p>${p.subtitle}</p><span class="outcome">${results[p.id] || ''}</span>${tags(summaries[p.id] || p.tech.slice(0, 3))}
+        <h3>${p.name}<small>${p.teamSize > 1 ? p.teamSize + '인 팀' : '개인'}</small></h3>
+        <p>${p.subtitle}</p><span class="outcome">${p.summary || results[p.id] || ''}</span>${tags(summaries[p.id] || p.tech.slice(0, 3))}
       </a>
       ${p.id === 'piggyfactory' ? `<a href="${p.links[0].url}" target="_blank" rel="noopener" class="live-factory" aria-label="PiggyFactory 사이트 열기">사이트 열기</a>` : ''}
       </div>`).join('');
