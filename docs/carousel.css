@@ -10,9 +10,15 @@
   overflow: hidden;
   overflow: clip;
   touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
   margin: -15px -8px -12px;
   padding: 15px 8px 12px;
 }
+.project-window.sliding a { -webkit-user-drag: none; }
+.project-window.sliding .case-link { cursor: grab; }
+.project-window.dragging, .project-window.dragging a { cursor: grabbing; }
 .sliding #cards {
   grid-template-columns: none;
   grid-auto-flow: column;

@@ -16,7 +16,7 @@ window.initCarousel = function initCarousel({ projects, cards, filters, tags, su
   const speed = 42; // CSS pixels per second
   let mode, sliding = false, hovered = false;
   let pitch = 0, visible = 0, offset = 0, frame = 0, last = null;
-  let dragging = null, keyboard = false;
+  let dragging = null, keyboard = false, suppressClick = false;
 
   function paint() {
     cards.style.transform = sliding ? 'translate3d(' + (-offset) + 'px,0,0)' : '';
@@ -87,7 +87,7 @@ window.initCarousel = function initCarousel({ projects, cards, filters, tags, su
   }
   function render(nextMode) {
     mode = nextMode;
-    dragging = null;
+    release();
     offset = pitch = 0;
     const items = projects.filter(p => mode === 'all' || (p.teamSize > 1) === (mode === 'team'));
     sliding = items.length > 4 && !reduce.matches;
@@ -124,33 +124,57 @@ window.initCarousel = function initCarousel({ projects, cards, filters, tags, su
     window.addEventListener('scroll', sync, {passive:true});
   }
 
-  // Horizontal motion follows the finger directly. Vertical scrolling and
-  // pinch zoom stay with the browser, and taps still open the project links.
-  function release() {
-    dragging = null;
+  // Keep clicks on the original link until a horizontal drag is confirmed.
+  viewport.addEventListener('dragstart', e => {
+    if (sliding) e.preventDefault();
+  });
+  viewport.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    suppressClick = false;
+    if (!sliding || dragging) return;
+    dragging = {id:e.pointerId, x:e.clientX, y:e.clientY, moved:false};
     sync();
-  }
-  viewport.addEventListener('touchstart', e => {
-    if (!sliding || e.touches.length !== 1) { release(); return; }
-    const t = e.touches[0];
-    dragging = {x:t.clientX, y:t.clientY, moved:false};
-    sync();
-  }, {passive:true});
-  viewport.addEventListener('touchmove', e => {
-    if (!dragging || !e.cancelable || e.touches.length !== 1) return;
-    const touch = e.touches[0], dx = touch.clientX - dragging.x;
+  });
+  window.addEventListener('pointermove', e => {
+    if (!dragging || e.pointerId !== dragging.id) return;
+    const dx = e.clientX - dragging.x;
     if (!dragging.moved) {
-      const dy = touch.clientY - dragging.y;
+      const dy = e.clientY - dragging.y;
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 7) return;
       if (Math.abs(dy) >= Math.abs(dx)) { release(); return; }
+      // Capture on the stable viewport, since cards move in the DOM on wrap.
+      viewport.setPointerCapture(e.pointerId);
+      viewport.classList.add('dragging');
+      dragging.moved = true;
+      suppressClick = true;
     }
-    e.preventDefault();
-    dragging.moved = true;
-    dragging.x = touch.clientX;
+    dragging.x = e.clientX;
     advance(-dx);
-  }, {passive:false});
-  viewport.addEventListener('touchend', release);
-  viewport.addEventListener('touchcancel', release);
+  });
+  function release(e) {
+    if (!dragging || (e?.pointerId != null && e.pointerId !== dragging.id)) return;
+    const {id, moved} = dragging;
+    dragging = null;
+    if (moved) {
+      // Resume even under a stationary mouse. The next hover pauses as usual.
+      hovered = false;
+      viewport.classList.remove('dragging');
+    }
+    if (viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
+    sync();
+  }
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  window.addEventListener('blur', release);
+  viewport.addEventListener('lostpointercapture', e => {
+    if (e.target === viewport) release(e);
+  });
+  viewport.addEventListener('click', e => {
+    if (!suppressClick || e.detail === 0) return;
+    suppressClick = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
   reduce.addEventListener('change', () => render(mode));
   window.addEventListener('resize', measure);
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(viewport);
