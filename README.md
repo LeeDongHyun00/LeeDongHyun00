@@ -9,7 +9,7 @@ UI/UX 디자인에서 출발해 지금은 웹과 모바일 앱을 만들고 운�
 
 ### Projects
 
-- [Molip](https://github.com/LeeDongHyun00/Molip) — 목표를 할 일로 나누고 집중 시간을 기록하는 웹 앱
+- [Molip](https://www.molip.app) — 목표를 할 일로 나누고 집중 시간을 기록하는 웹 앱
 - [TREX](https://leedonghyun00.github.io/LeeDongHyun00/#trex) — 직접 개발한 AI로 운동 횟수를 세고 자세를 교정하는 앱
 - [이어](https://github.com/LeeDongHyun00/wordrelay) — Rust와 WebSocket으로 만든 실시간 끝말잇기 게임
 - [CAwiki](https://github.com/LeeDongHyun00/CAwiki) — 컴퓨터 부품과 데이터 흐름을 3D로 살펴보는 위키
